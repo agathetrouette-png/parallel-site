@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Parallel · Trail rive droite à Bordeaux</title>
+  <title>Communauté Trail Running Bordeaux · Parallel</title>
   <meta name="description" content="Parallel : sorties trail gratuites rive droite à Bordeaux, 5 boucles GPX à télécharger, et des séjours trail en montagne.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root{
       --ink:#1d1b18; --muted:#6f6a62; --soft:#f3f1ec; --night:#1c2420; --paper:#f4f1ea; --accent:#b8693f;
@@ -23,13 +23,13 @@
     .nav-logo img{height:56px;width:auto;display:block}
     nav:not(.solid) .nav-logo img{filter:brightness(0) invert(1)}
     .nav-links{display:flex;gap:2.2rem;flex-wrap:wrap;justify-content:flex-end}
-    .nav-link{font-size:0.68rem;font-weight:500;letter-spacing:0.32em;text-transform:uppercase;text-decoration:none;padding:0.8rem 0}
+    .nav-link{font-size:0.68rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;padding:0.8rem 0}
     .nav-link:hover,.nav-link.on{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
 
-    .eyebrow{display:block;font-size:0.66rem;font-weight:500;letter-spacing:0.42em;text-transform:uppercase;margin-bottom:1.4rem}
-    h1,h2{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-0.01em;line-height:1.02}
-    h1 em,h2 em{font-style:italic}
-    h1{font-size:clamp(2.8rem,7vw,6rem)}
+    .eyebrow{display:block;font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:1.4rem}
+    h1,h2{font-family:'Inter Tight',sans-serif;font-weight:700;letter-spacing:-0.025em;line-height:1.02}
+    h1 em,h2 em{font-style:normal}
+    h1{font-size:clamp(2.6rem,6.4vw,5.4rem)}
     h2{font-size:clamp(2.2rem,4.4vw,3.6rem);margin-bottom:1.2rem}
     .wrap{max-width:1180px;margin:0 auto;padding:7rem 4rem}
     .center{text-align:center}
@@ -41,22 +41,25 @@
     .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,10,0.35) 0%,rgba(10,12,10,0.15) 45%,rgba(10,12,10,0.55) 100%)}
     .hero-in{position:relative;z-index:1;padding:0 1.5rem;max-width:900px}
     .hero-sub{font-size:1rem;line-height:1.7;margin:1.6rem auto 2.4rem;max-width:40ch;color:rgba(255,255,255,0.88)}
-    .btn{display:inline-block;font-size:0.68rem;font-weight:500;letter-spacing:0.32em;text-transform:uppercase;text-decoration:none;background:#fff;color:var(--ink);padding:1.1rem 2rem}
+    .btn{display:inline-block;font-size:0.74rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;background:#fff;color:var(--ink);padding:1.1rem 2rem}
     .btn:hover{background:var(--paper)}
+    .hero-btns{display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap}
+    .btn.ghost{background:rgba(255,255,255,0.14);color:#fff;backdrop-filter:blur(6px)}
+    .btn.ghost:hover{background:rgba(255,255,255,0.28)}
 
     /* REJOINDRE */
     .invite{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6rem;align-items:start;margin-top:4.5rem;text-align:left}
     .agenda{list-style:none}
     .agenda li{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1rem;padding:0.85rem 0;font-size:1rem}
-    .agenda .d{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;white-space:nowrap;line-height:1.1}
+    .agenda .d{font-family:'Inter Tight',sans-serif;font-size:1.1rem;font-weight:700;white-space:nowrap;line-height:1.1}
     .agenda .tbd{color:var(--muted)}
-    .agenda li.next .w::after{content:"prochaine sortie";display:block;font-size:0.62rem;letter-spacing:0.32em;text-transform:uppercase;color:var(--accent);margin-top:0.3rem}
+    .agenda li.next .w::after{content:"prochaine sortie";display:block;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-top:0.3rem}
     form{display:grid;gap:1.1rem;align-content:start}
-    label{display:grid;gap:0.45rem;font-size:0.64rem;font-weight:500;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted)}
+    label{display:grid;gap:0.45rem;font-size:0.64rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
     input,select{font-family:inherit;font-size:16px;font-weight:400;letter-spacing:0;text-transform:none;padding:0.85rem 1rem;min-height:48px;border:0;border-radius:0;background:var(--soft);color:var(--ink);width:100%}
     .check{display:flex;align-items:center;gap:0.7rem;font-size:0.95rem;font-weight:300;letter-spacing:0;text-transform:none;color:var(--ink)}
     .check input{width:18px;height:18px;min-height:18px;accent-color:var(--ink)}
-    form button{font-family:inherit;font-size:0.68rem;font-weight:500;letter-spacing:0.32em;text-transform:uppercase;background:var(--ink);color:#fff;border:0;padding:1.2rem;min-height:52px;cursor:pointer;margin-top:0.4rem}
+    form button{font-family:inherit;font-size:0.68rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;background:var(--ink);color:#fff;border:0;padding:1.2rem;min-height:52px;cursor:pointer;margin-top:0.4rem}
     form button:hover{background:var(--accent)}
     .hp{position:absolute;left:-9999px}
 
@@ -69,7 +72,7 @@
     .loops-txt p{font-size:1rem;line-height:1.8;color:rgba(244,241,234,0.7);margin-bottom:2.4rem;max-width:40ch}
     .gpx{list-style:none}
     .gpx li{display:flex;justify-content:space-between;gap:1rem;padding:0.6rem 0;font-size:0.9rem}
-    .gpx span{font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(244,241,234,0.45)}
+    .gpx span{font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(244,241,234,0.45)}
 
     /* SÉJOURS */
     .sejours{background:#e6ded1}
@@ -80,8 +83,8 @@
     a.card-img:hover img{transform:scale(1.03)}
     .card-img.done{position:relative}
     .card-img.done img{filter:grayscale(0.7) brightness(0.62)}
-    .done-label{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:0.68rem;font-weight:500;letter-spacing:0.36em;text-transform:uppercase}
-    .card h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(1.8rem,2.6vw,2.4rem);line-height:1.05;margin:2rem 0 1.2rem}
+    .done-label{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:0.68rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase}
+    .card h3{font-family:'Inter Tight',sans-serif;font-weight:700;letter-spacing:-0.02em;font-size:clamp(1.8rem,2.6vw,2.4rem);line-height:1.05;margin:2rem 0 1.2rem}
     .card p{font-size:1rem;line-height:1.75;color:var(--muted);margin-bottom:2rem}
     .card-link{font-size:0.95rem;font-weight:500;text-decoration:none;display:inline-flex;gap:0.8rem}
     .card-link:hover{text-decoration:underline;text-underline-offset:6px}
@@ -120,17 +123,19 @@
     <section class="hero">
       <img class="hero-img" src="images/sentier-rive-droite.jpg" alt="Sentier en lisière de forêt, rive droite de Bordeaux">
       <div class="hero-in">
-        <span class="eyebrow">Parallel · Bordeaux rive droite</span>
-        <h1>Comment ça, Bordeaux <em>c'est plat</em>&nbsp;?</h1>
-        <p class="hero-sub">Trail du week-end, gratuit, à ton rythme. Prochaine sortie samedi 12 décembre à Langoiran.</p>
-        <a href="#rejoindre" class="btn">Je viens courir</a>
+        <h1>Communauté Trail Running Bordeaux</h1>
+        <p class="hero-sub">Télécharge des itinéraires aux alentours de Bordeaux, ou rejoins la prochaine sortie.</p>
+        <div class="hero-btns">
+          <a href="#rejoindre" class="btn">Rejoindre la prochaine sortie</a>
+          <a href="#boucles" class="btn ghost">Télécharger les itinéraires</a>
+        </div>
       </div>
     </section>
 
     <section class="wrap center" id="rejoindre">
       <span class="eyebrow">Agenda · décembre, janvier</span>
-      <h2>Rejoins <em>une sortie</em></h2>
-      <p class="intro">Du trail du bon côté de la rive. On part ensemble, on finit parfois autour d'un café.</p>
+      <h2>Comment ça, Bordeaux c'est plat&nbsp;?!</h2>
+      <p class="intro">Viens faire un petit trail du bon côté de la rive. Gratuit, à ton rythme, et on finit parfois autour d'un café.</p>
 
       <div class="invite">
         <ul class="agenda">
@@ -164,14 +169,14 @@
       </div>
     </section>
 
-    <section class="loops">
+    <section class="loops" id="boucles">
       <div class="loops-in">
         <div class="loops-photo" aria-hidden="true">
           <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#8f9a87" stroke-width="1.2" opacity="0.5"><path d="M-20 90 C80 40 160 140 250 90 S380 40 420 80"/><path d="M-20 140 C80 90 170 190 260 140 S380 90 420 130"/><path d="M-20 190 C90 140 180 240 270 190 S380 140 420 180"/><path d="M-20 240 C90 190 190 290 280 240 S390 190 420 230"/><path d="M-20 290 C100 240 200 340 290 290 S390 240 420 280"/><path d="M-20 340 C100 290 210 390 300 340 S400 290 420 330"/></g><path d="M70 300 C120 220 200 260 230 180 S320 150 330 90" fill="none" stroke="#f4f1ea" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 9"/><circle cx="70" cy="300" r="5" fill="#f4f1ea"/></svg>
         </div>
         <div class="loops-txt">
           <span class="eyebrow">Traces GPX</span>
-          <h2>Cinq boucles <em>rive droite</em></h2>
+          <h2>5 boucles autour de Bordeaux</h2>
           <p>Pour tester tes nouvelles chaussures, seul ou entre amis. Les traces à charger dans ta montre.</p>
           <ul class="gpx">
             <li>Boucle 1 <span>Bientôt</span></li>
@@ -188,7 +193,7 @@
   <section class="sejours" id="sejours" hidden>
     <div class="wrap">
       <span class="eyebrow">Parallel · Séjours</span>
-      <h2>Partir <em>courir ailleurs</em></h2>
+      <h2>Partir courir ailleurs</h2>
       <div class="cards">
         <article class="card">
           <a href="porquerolles.html" class="card-img done"><img src="images/img_01.jpg" alt="L'archipel des îles d'Or"><span class="done-label">Séjour terminé</span></a>
