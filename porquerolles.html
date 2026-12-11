@@ -281,16 +281,20 @@
     .sl-title em,.prog-title em,.reserver-title em,.hero-title em{font-style:italic !important;}
     nav.site-nav{position:absolute !important;top:0;left:0;right:0;z-index:100;padding:1.4rem 4rem !important;display:flex;justify-content:space-between;align-items:center;background:none !important;border:0 !important;backdrop-filter:none !important;color:#fff}
     .site-logo img{height:56px;width:auto;display:block;filter:brightness(0) invert(1)}
+    .site-links{display:flex;gap:2.2rem;flex-wrap:wrap;justify-content:flex-end}
     .site-link{font-family:'Inter',sans-serif;font-size:0.68rem;font-weight:500;letter-spacing:0.32em;text-transform:uppercase;text-decoration:none;color:#fff;padding:0.8rem 0}
     .site-link:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
-    @media(max-width:900px){nav.site-nav{padding:1rem 1.5rem !important}.site-logo img{height:42px}}
+    @media(max-width:900px){nav.site-nav{padding:1rem 1.5rem !important}.site-logo img{height:42px}.site-links{gap:1.2rem}.site-link{letter-spacing:0.2em;font-size:0.62rem}}
   </style>
 </head>
 <body>
 
   <nav class="site-nav">
     <a href="index.html" class="site-logo"><img src="images/img_00.png" alt="Parallel, accueil"></a>
-    <a href="index.html#sejours" class="site-link">Séjours</a>
+    <div class="site-links">
+      <a href="index.html" class="site-link">Trail run hebdomadaire</a>
+      <a href="index.html#sejours" class="site-link">Séjours</a>
+    </div>
   </nav>
 
   <section class="hero">

@@ -22,6 +22,7 @@
     nav.solid{position:sticky;background:#fff;color:var(--ink)}
     .nav-logo img{height:56px;width:auto;display:block}
     nav:not(.solid) .nav-logo img{filter:brightness(0) invert(1)}
+    .nav-links{display:flex;gap:2.2rem;flex-wrap:wrap;justify-content:flex-end}
     .nav-link{font-size:0.68rem;font-weight:500;letter-spacing:0.32em;text-transform:uppercase;text-decoration:none;padding:0.8rem 0}
     .nav-link:hover,.nav-link.on{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
 
@@ -93,6 +94,7 @@
     @media(max-width:480px){.cards{grid-template-columns:minmax(0,1fr)}}
     @media(max-width:900px){
       nav{padding:1rem 1.5rem}.nav-logo img{height:42px}
+      .nav-links{gap:1.2rem}.nav-link{letter-spacing:0.2em;font-size:0.62rem}
       .wrap{padding:4.5rem 1.5rem}
       .invite,.loops-in{grid-template-columns:minmax(0,1fr)}
       .invite{gap:3rem}
@@ -107,7 +109,10 @@
 
 <nav id="nav">
   <a href="#" class="nav-logo" id="home-link"><img src="images/img_00.png" alt="Parallel, accueil"></a>
-  <a href="#sejours" class="nav-link" id="sejours-link">Séjours</a>
+  <div class="nav-links">
+    <a href="#" class="nav-link" id="run-link">Trail run hebdomadaire</a>
+    <a href="#sejours" class="nav-link" id="sejours-link">Séjours</a>
+  </div>
 </nav>
 
 <main>
@@ -220,6 +225,7 @@
   const home=document.getElementById('accueil');
   const sej=document.getElementById('sejours');
   const link=document.getElementById('sejours-link');
+  const runLink=document.getElementById('run-link');
   const nav=document.getElementById('nav');
   let current=null;
   const route=()=>{
@@ -227,15 +233,18 @@
     const view=s?'sejours':'accueil';
     home.hidden=s; sej.hidden=!s;
     link.classList.toggle('on',s);
+    runLink.classList.toggle('on',!s);
     nav.classList.toggle('solid',s);
     if(current!==null&&current!==view) window.scrollTo(0,0);
     current=view;
   };
-  document.getElementById('home-link').addEventListener('click',e=>{
+  const goHome=e=>{
     e.preventDefault();
     try{history.replaceState(null,'',location.pathname)}catch(err){location.hash=''}
     route();
-  });
+  };
+  document.getElementById('home-link').addEventListener('click',goHome);
+  runLink.addEventListener('click',goHome);
   window.addEventListener('hashchange',route);
   route();
 }
