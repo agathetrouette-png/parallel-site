@@ -279,14 +279,19 @@
     .sl-title,.prog-title{font-size:clamp(2.2rem,4.4vw,3.6rem) !important;line-height:1.05 !important;}
     .jour-titre{font-size:1.5rem !important;}
     .sl-title em,.prog-title em,.reserver-title em,.hero-title em{font-style:italic !important;}
-    .back-home{position:absolute;top:1.4rem;left:4rem;z-index:50;display:block}
-    .back-home img{height:56px;width:auto;display:block;filter:brightness(0) invert(1)}
-    @media(max-width:900px){.back-home{left:1.5rem;top:1rem}.back-home img{height:42px}}
+    nav.site-nav{position:absolute !important;top:0;left:0;right:0;z-index:100;padding:1.4rem 4rem !important;display:flex;justify-content:space-between;align-items:center;background:none !important;border:0 !important;backdrop-filter:none !important;color:#fff}
+    .site-logo img{height:56px;width:auto;display:block;filter:brightness(0) invert(1)}
+    .site-link{font-family:'Inter',sans-serif;font-size:0.68rem;font-weight:500;letter-spacing:0.32em;text-transform:uppercase;text-decoration:none;color:#fff;padding:0.8rem 0}
+    .site-link:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+    @media(max-width:900px){nav.site-nav{padding:1rem 1.5rem !important}.site-logo img{height:42px}}
   </style>
 </head>
 <body>
 
-  <a href="index.html" class="back-home" aria-label="Parallel, accueil"><img src="images/img_00.png" alt="Parallel"></a>
+  <nav class="site-nav">
+    <a href="index.html" class="site-logo"><img src="images/img_00.png" alt="Parallel, accueil"></a>
+    <a href="index.html#sejours" class="site-link">Séjours</a>
+  </nav>
 
   <section class="hero">
     <img class="hero-bg" src="images/img_01.jpg" alt="Archipel des îles d'Or">
@@ -512,134 +517,6 @@
   </div>
 
   <!-- PROGRAMME -->
-
-  <section class="section-light" id="tarifs" style="background:#1D1B18;">
-    <h2 class="sl-title reveal" style="margin-bottom:4rem;padding-bottom:2rem;border-bottom:1px solid var(--line);">Tarifs &amp; <em>réservation.</em></h2>
-    <div class="infos-grid reveal">
-      <div>
-        <div class="info-block"><span class="info-label">Niveau sportif</span><p class="info-text">Courir régulièrement avec quelques sorties en dénivelé dans les jambes. Pas besoin d'avoir fait de marathons ou ultra-trails.</p></div>
-        <div class="info-block"><span class="info-label">Comment venir</span><p class="info-text">Ferry depuis La Tour Fondue, Hyères. Traversée d'environ 20 minutes.</p></div>
-        <div class="info-block"><span class="info-label">Assurance</span><p class="info-text">Vérifiez que votre assurance personnelle ou carte bancaire couvre les activités sportives en pleine nature et le rapatriement. Si ce n'est pas le cas, une assurance voyage est recommandée.</p></div>
-      </div>
-      <div>
-        <div class="info-block"><span class="info-label">Ce qui est inclus</span>
-          <ul class="incl-list">
-            <li>L'encadrement des activités sportives par des professionnels — trail &amp; randonnée</li>
-            <li>Le logement : 5 nuits sur l'île en résidence privée d'architecte</li>
-            <li>Les tables partagées (hors boissons) : 5 petits déjeuners, 4 pique-niques et 4 dîners</li>
-            <li>L'excursion sur l'île de Port-Cros en bateau</li>
-          </ul>
-        </div>
-        <div class="info-block" style="margin-top:2rem;"><span class="info-label">Non inclus</span>
-          <ul class="incl-list excl-list">
-            <li>Transport jusqu'à Porquerolles en ferry depuis La Tour Fondue, Hyères (~35€ aller-retour)</li>
-            <li>1 dîner libre sur l'île</li>
-            <li>Les snacks durant les trails</li>
-            <li>Les boissons</li>
-            <li>Dépenses personnelles</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <p class="reveal" style="font-size:0.84rem;color:var(--muted);margin:3rem 0 0.5rem;font-style:italic;">10 places disponibles — Chambres de deux à partager. Salles de bain partagées.</p>
-    <p class="reveal" style="font-size:0.84rem;color:var(--muted);margin-bottom:2rem;font-style:italic;">Les chambres peuvent être aménagées en deux lits simples ou un lit double.</p>
-    <div class="tarifs-grid reveal" style="grid-template-columns:1fr;">
-      <div class="tarif">
-        <span class="tarif-tag">Chambre standard</span>
-        <h3 class="tarif-name">Salle de bain partagée</h3>
-        <p class="tarif-note">Acompte de 35% à la réservation</p>
-        <a href="#reserver" class="btn btn-velvet">Réserver →</a>
-      </div>
-    </div>
-
-  </section>
-
-  <section class="section-reserver" id="reserver">
-    <div class="reserver-bg"><img src="images/img_24.jpg" alt=""></div>
-    <div class="reserver-content">
-      <div class="reserver-inner">
-        <p class="reserver-label" style="font-family:'Inter',sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;">22 — 27 SEPTEMBRE 2026 · PORQUEROLLES</p>
-        <h2 class="reserver-title">L'île<br><em>vous attend.</em></h2>
-
-        <!-- Étapes -->
-        <div class="reserver-steps">
-          <div class="rstep"><span class="rstep-num">01</span><span class="rstep-text">Formulaire</span></div>
-          
-          <div class="rstep"><span class="rstep-num">02</span><span class="rstep-text">Acompte 35%</span></div>
-          
-          <div class="rstep"><span class="rstep-num">03</span><span class="rstep-text">Confirmation email</span></div>
-          
-          <div class="rstep"><span class="rstep-num">04</span><span class="rstep-text">Solde avant le 22 août</span></div>
-          
-          <div class="rstep"><span class="rstep-num">05</span><span class="rstep-text">Porquerolles 22 sept.</span></div>
-        </div>
-
-        <!-- Bouton -->
-        <button class="btn btn-cream" id="openFormBtn" style="font-size:0.76rem;padding:1.1rem 2.8rem;"
-          onclick="document.getElementById('openFormBtn').style.display='none';document.getElementById('reservForm').style.display='block';">
-          Je suis intéressé(e) →
-        </button>
-
-        <!-- Formulaire -->
-        <div id="reservForm" style="display:none;margin-top:2.5rem;text-align:left;background:rgba(244,241,234,0.07);border:1px solid rgba(244,241,234,0.2);padding:2.5rem;max-width:540px;margin-left:auto;margin-right:auto;">
-          <h3 style="font-size:1rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--cream);margin-bottom:2rem;text-align:center;">Votre inscription</h3>
-
-          <div class="form-group">
-            <label class="form-label">Prénom *</label>
-            <input type="text" id="f-prenom" class="form-input" placeholder="Sophie">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Nom *</label>
-            <input type="text" id="f-nom" class="form-input" placeholder="Martin">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Adresse email *</label>
-            <input type="email" id="f-email" class="form-input" placeholder="sophie@email.com">
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Niveau sportif — Nombre de sorties course à pied par semaine *</label>
-            <select id="f-sorties" class="form-input">
-              <option value="">-- Choisir --</option>
-              <option value="1">1 sortie / semaine</option>
-              <option value="2-3">2–3 sorties / semaine</option>
-              <option value="4+">4 sorties ou plus / semaine</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">As-tu déjà fait du trail running ? *</label>
-            <select id="f-trail" class="form-input">
-              <option value="">-- Choisir --</option>
-              <option value="non">Non, jamais</option>
-              <option value="quelques">Quelques sorties trail</option>
-              <option value="regulier">Oui, régulièrement</option>
-              <option value="competition">Oui, en compétition</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Questions ou remarques</label>
-            <textarea id="f-questions" class="form-input" rows="3" placeholder="Régime alimentaire, questions logistiques, vous venez seul(e) ou en duo..."></textarea>
-          </div>
-
-          <p id="form-error" style="color:#e07070;font-size:0.8rem;margin-bottom:1rem;display:none;">Merci de remplir tous les champs obligatoires.</p>
-
-          <button onclick="envoyerFormulaire()" class="btn btn-cream" style="width:100%;font-size:0.82rem;padding:1.1rem 2rem;margin-top:0.5rem;justify-content:center;">
-            Envoyer ma demande →
-          </button>
-          <p style="font-size:0.72rem;opacity:0.45;text-align:center;margin-top:1rem;">Votre demande sera traitée sous 48h. Un email de confirmation avec le lien de paiement de l'acompte (35%) vous sera envoyé.</p>
-        </div>
-
-        <!-- Confirmation -->
-        <div id="reservConfirm" style="display:none;margin-top:2rem;text-align:center;">
-          <p style="font-size:1.2rem;color:var(--cream);margin-bottom:0.5rem;">✓ Demande envoyée !</p>
-          <p style="font-size:0.85rem;color:rgba(244,241,234,0.5);">Nous vous recontacterons dans les 48h à l'adresse indiquée.</p>
-        </div>
-
-        <p class="reserver-note" style="margin-top:2rem;">Questions ? <a href="mailto:agathe.trouette@gmail.com" style="color:inherit;">agathe.trouette@gmail.com</a></p>
-      </div>
-    </div>
-  </section>
 
   <footer>
     <div class="footer-logo"><img src="images/img_25.png" alt="Parallel"></div>
