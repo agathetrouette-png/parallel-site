@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parallel — Séjours trail et run hebdomadaire</title>
+  <meta name="description" content="Parallel : des séjours trail en montagne et des sorties gratuites chaque semaine à Bordeaux, rive droite.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --cream:#D7EFFF; --sage:#AEB8A0; --orange:#FF5C34; --cassis:#351E28;
+      --muted:#7a6070; --line:rgba(53,30,40,0.15); --white:#FAF6EE; --wasabi:#E9F056; --pink:#FF9CCB;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;min-width:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--cream);color:var(--cassis);font-family:'Geist',sans-serif;font-weight:300;overflow-x:hidden}
+    a{color:inherit}
+    :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+    nav{position:sticky;top:0;z-index:100;padding:1rem 4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:rgba(250,246,238,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav-logo img{height:64px;width:auto;display:block}
+    .tabs{display:flex;gap:0.6rem;flex-wrap:wrap}
+    .tab{font-family:inherit;font-size:0.7rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:0.75rem 1.3rem;min-height:44px;border:1px solid var(--cassis);background:transparent;color:var(--cassis);cursor:pointer}
+    .tab[aria-selected="true"]{background:var(--cassis);color:var(--cream)}
+
+    .wrap{max-width:1180px;margin:0 auto;padding:5rem 4rem}
+    .label{font-size:0.62rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:1.2rem}
+    h1,h2{font-weight:800;letter-spacing:-0.03em;line-height:1.02}
+    h1{font-size:clamp(2.4rem,5vw,4.2rem);margin-bottom:1rem}
+    h2{font-size:clamp(1.6rem,2.6vw,2.2rem);margin-bottom:1.2rem}
+    .intro{font-size:1rem;line-height:1.8;color:var(--muted);max-width:56ch;margin-bottom:3rem}
+
+    /* SÉJOURS */
+    .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .tile{position:relative;display:block;height:clamp(320px,42vw,520px);overflow:hidden;text-decoration:none;background:var(--sage)}
+    .tile img{width:100%;height:100%;object-fit:cover;filter:brightness(0.7) saturate(0.88);transition:transform 0.6s ease}
+    a.tile:hover img{transform:scale(1.03)}
+    .tile-txt{position:absolute;left:0;right:0;bottom:0;padding:2.2rem;color:var(--white);background:linear-gradient(180deg,rgba(28,21,18,0) 0%,rgba(28,21,18,0.6) 100%)}
+    .tile-txt h2{color:var(--white);margin-bottom:0.6rem}
+    .tile-txt span{font-size:0.68rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase}
+    .tile.soon{background:var(--cassis)}
+    .tile.soon .tile-txt{background:none}
+    .badge{position:absolute;top:1.6rem;right:1.6rem;background:var(--pink);color:var(--cassis);font-size:0.75rem;font-weight:800;letter-spacing:0.08em;padding:0.5rem 0.9rem;border-radius:999px;transform:rotate(-6deg)}
+    .ridge{position:absolute;inset:0;width:100%;height:100%}
+
+    /* RUN */
+    .chips{display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:3.5rem}
+    .chip{font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;background:var(--white);border:1px solid var(--line);padding:0.55rem 0.9rem}
+    .chip.free{background:var(--pink);border-color:var(--pink)}
+    .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4rem;align-items:start;margin-bottom:5rem}
+    .agenda{list-style:none;border-top:1px solid var(--cassis)}
+    .agenda li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);font-size:0.98rem}
+    .agenda b{font-weight:700;white-space:nowrap}
+    .agenda .tbd{color:var(--muted)}
+    .loops{display:grid;gap:10px}
+    .loop{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;gap:1rem;align-items:center;background:var(--white);padding:1rem;border:1px solid var(--line)}
+    .loop .n{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--cassis);color:var(--cream);display:grid;place-items:center;font-weight:700}
+    .loop small{display:block;color:var(--muted);font-size:0.82rem}
+    .loop .gpx{font-size:0.65rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:0.6rem 0.8rem;white-space:nowrap}
+    .note{font-size:0.82rem;color:var(--muted);font-style:italic;margin-top:0.8rem}
+
+    .forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    form{background:var(--cassis);color:var(--cream);padding:2.4rem;display:grid;gap:1rem;align-content:start}
+    form h2{color:var(--cream);font-size:1.5rem;margin-bottom:0}
+    form p.sub{font-size:0.92rem;line-height:1.7;color:rgba(215,239,255,0.7)}
+    label{display:grid;gap:0.4rem;font-size:0.68rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase}
+    input,select,textarea{font-family:inherit;font-size:16px;font-weight:400;letter-spacing:0;text-transform:none;padding:0.75rem 0.9rem;min-height:44px;border:1px solid rgba(215,239,255,0.35);background:rgba(250,246,238,0.06);color:var(--cream);width:100%}
+    select option{color:var(--cassis)}
+    textarea{min-height:90px;resize:vertical}
+    fieldset{border:0;display:grid;gap:0.5rem}
+    legend{font-size:0.68rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:0.5rem}
+    .check{display:flex;align-items:center;gap:0.7rem;font-size:0.92rem;font-weight:400;letter-spacing:0;text-transform:none}
+    .check input{width:20px;height:20px;min-height:20px;accent-color:var(--orange)}
+    form button{font-family:inherit;font-size:0.76rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;background:var(--orange);color:var(--white);border:0;padding:1.1rem;min-height:48px;cursor:pointer}
+    form button:hover{background:var(--wasabi);color:var(--cassis)}
+    .hp{position:absolute;left:-9999px}
+
+    footer{background:var(--cassis);color:var(--cream);padding:2.5rem 4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:0.85rem}
+    [hidden]{display:none!important}
+
+    @media(max-width:900px){
+      nav{padding:0.8rem 1.5rem}.nav-logo img{height:44px}
+      .wrap{padding:3.5rem 1.5rem}
+      .tiles,.cols,.forms{grid-template-columns:minmax(0,1fr)}
+      .cols{gap:3rem}
+      footer{padding:2rem 1.5rem}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo"><img src="images/img_00.png" alt="Parallel"></a>
+  <div class="tabs" role="tablist" aria-label="Rubriques">
+    <button class="tab" role="tab" id="tab-sejours" aria-controls="sejours" aria-selected="true">Séjours</button>
+    <button class="tab" role="tab" id="tab-run" aria-controls="run-bordeaux" aria-selected="false">Run hebdomadaire Bordeaux</button>
+  </div>
+</nav>
+
+<main>
+  <!-- ONGLET SÉJOURS -->
+  <section id="sejours" role="tabpanel" aria-labelledby="tab-sejours">
+    <div class="wrap">
+      <span class="label">Parallel · Séjours</span>
+      <h1>Séjours</h1>
+      <div class="tiles" style="margin-top:2.5rem">
+        <a class="tile" href="porquerolles.html">
+          <img src="images/img_01.jpg" alt="L'archipel des îles d'Or">
+          <div class="tile-txt">
+            <h2>Séjour Porquerolles</h2>
+            <span>Voir le séjour →</span>
+          </div>
+        </a>
+        <div class="tile soon">
+          <svg class="ridge" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="400" fill="#351E28"/>
+            <path d="M0 250 L90 150 L150 200 L230 95 L310 185 L360 150 L400 175 V400 H0Z" fill="#AEB8A0" opacity="0.35"/>
+            <path d="M0 300 C80 270 160 260 240 280 S350 310 400 295 V400 H0Z" fill="#AEB8A0" opacity="0.55"/>
+          </svg>
+          <span class="badge">Bientôt</span>
+          <div class="tile-txt">
+            <h2>Séjour Béarn</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONGLET RUN HEBDOMADAIRE -->
+  <section id="run-bordeaux" role="tabpanel" aria-labelledby="tab-run" hidden>
+    <div class="wrap">
+      <span class="label">Parallel · Bordeaux rive droite</span>
+      <h1>Comment ça, Bordeaux c'est plat&nbsp;?!</h1>
+      <p class="intro">Viens faire un petit trail du bon côté de la rive. Trailer c'est bien, ensemble c'est encore mieux. On peut parfois même se prendre un petit café à la fin.</p>
+      <div class="chips">
+        <span class="chip free">Gratuit</span>
+        <span class="chip">10 à 15 km · 300 D+</span>
+        <span class="chip">Allure env. 6'/km</span>
+        <span class="chip">Toutous welcome</span>
+        <span class="chip">Covoit depuis Bordeaux centre</span>
+      </div>
+
+      <div class="cols">
+        <div>
+          <h2>Agenda</h2>
+          <ul class="agenda">
+            <li><b>Sam. 12/12</b><span>Langoiran · 10h</span></li>
+            <li><b>Sam. 02/01</b><span class="tbd">Lieu à venir</span></li>
+            <li><b>Dim. 10/01</b><span class="tbd">Lieu à venir</span></li>
+            <li><b>Sam. 16/01</b><span class="tbd">Lieu à venir</span></li>
+            <li><b>Dim. 24/01</b><span class="tbd">Lieu à venir</span></li>
+            <li><b>Sam. 30/01</b><span class="tbd">Lieu à venir</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>5 boucles pour tester tes shoes</h2>
+          <div class="loops">
+            <div class="loop"><span class="n">1</span><div>Boucle 1<small>Départ · km · D+ à compléter</small></div><span class="gpx">GPX bientôt</span></div>
+            <div class="loop"><span class="n">2</span><div>Boucle 2<small>Départ · km · D+ à compléter</small></div><span class="gpx">GPX bientôt</span></div>
+            <div class="loop"><span class="n">3</span><div>Boucle 3<small>Départ · km · D+ à compléter</small></div><span class="gpx">GPX bientôt</span></div>
+            <div class="loop"><span class="n">4</span><div>Boucle 4<small>Départ · km · D+ à compléter</small></div><span class="gpx">GPX bientôt</span></div>
+            <div class="loop"><span class="n">5</span><div>Boucle 5<small>Départ · km · D+ à compléter</small></div><span class="gpx">GPX bientôt</span></div>
+          </div>
+          <p class="note">Traces en cours d'ajout.</p>
+        </div>
+      </div>
+
+      <div class="forms">
+        <form name="inscription-sortie" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci.html">
+          <input type="hidden" name="form-name" value="inscription-sortie">
+          <p class="hp"><label>Ne pas remplir <input name="bot-field"></label></p>
+          <h2>Je viens courir</h2>
+          <p class="sub">Choisis ta date. On t'envoie le point de départ et le covoit la veille.</p>
+          <label>Prénom <input name="prenom" required autocomplete="given-name"></label>
+          <label>E-mail ou téléphone <input name="contact" required></label>
+          <label>Date
+            <select name="date" required>
+              <option value="">Choisis une sortie</option>
+              <option>Sam. 12/12 · Langoiran</option>
+              <option>Sam. 02/01</option>
+              <option>Dim. 10/01</option>
+              <option>Sam. 16/01</option>
+              <option>Dim. 24/01</option>
+              <option>Sam. 30/01</option>
+            </select>
+          </label>
+          <label>Tu cours combien par semaine ?
+            <select name="volume">
+              <option>Moins de 10 km</option>
+              <option>10 à 20 km</option>
+              <option>Plus de 20 km</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" name="covoit" value="oui"> J'ai besoin d'un covoit depuis Bordeaux</label>
+          <button type="submit">Je m'inscris →</button>
+        </form>
+
+        <form name="agenda" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci.html">
+          <input type="hidden" name="form-name" value="agenda">
+          <p class="hp"><label>Ne pas remplir <input name="bot-field"></label></p>
+          <h2>Je reçois l'agenda</h2>
+          <p class="sub">Un message par mois avec les dates et les lieux. Rien d'autre.</p>
+          <label>Prénom <input name="prenom" required autocomplete="given-name"></label>
+          <label>E-mail <input type="email" name="email" required autocomplete="email"></label>
+          <fieldset>
+            <legend>Tu vas courir en montagne combien de fois par an ?</legend>
+            <label class="check"><input type="radio" name="montagne" value="jamais"> Jamais, mais j'aimerais bien</label>
+            <label class="check"><input type="radio" name="montagne" value="1-2"> Une ou deux fois</label>
+            <label class="check"><input type="radio" name="montagne" value="3+"> Trois fois ou plus</label>
+          </fieldset>
+          <label>Qu'est-ce qui t'empêche d'y aller plus souvent ? <textarea name="frein"></textarea></label>
+          <button type="submit">Je m'abonne →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Parallel</span>
+  <span>agathe.trouette@gmail.com · <a href="https://www.instagram.com/parallel_ways/">@parallel_ways</a></span>
+</footer>
+
+<script>
+{
+  const tabs=[...document.querySelectorAll('.tab')];
+  const show=id=>{
+    tabs.forEach(t=>t.setAttribute('aria-selected',String(t.getAttribute('aria-controls')===id)));
+    document.getElementById('sejours').hidden=id!=='sejours';
+    document.getElementById('run-bordeaux').hidden=id!=='run-bordeaux';
+  };
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    const id=t.getAttribute('aria-controls');
+    show(id);
+    history.replaceState(null,'','#'+id);
+  }));
+  const route=()=>show(location.hash==='#run-bordeaux'?'run-bordeaux':'sejours');
+  window.addEventListener('hashchange',route);
+  route();
+}
+</script>
+</body>
+</html>

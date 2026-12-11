@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parallel — L'archipel des îles d'Or</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream:#D7EFFF; --sage:#AEB8A0; --gold:#FF5C34;
+      --terra:#FF5C34; --velvet:#351E28; --ink:#351E28;
+      --muted:#7a6070; --line:rgba(53,30,40,0.15); --white:#FAF6EE;
+      --wasabi:#E9F056; --orange:#FF5C34; --cassis:#351E28;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;} html{scroll-behavior:smooth;}
+    body{background:var(--cream);color:var(--ink);font-family:'Geist',sans-serif;font-weight:300;overflow-x:hidden;}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 4rem;display:flex;justify-content:space-between;align-items:center;background:rgba(250,246,238,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(53,30,40,0.1);}
+    .nav-logo img{height:64px;width:auto;}
+    .nav-links{display:flex;align-items:center;gap:2.5rem;}
+    .nav-link{font-size:0.7rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+    .nav-link:hover{color:var(--ink);}
+    .nav-cta{font-size:0.68rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;background:var(--velvet);color:var(--cream);padding:0.6rem 1.4rem;text-decoration:none;transition:background 0.2s;}
+    .nav-cta:hover{background:var(--terra);}
+
+    .hero{height:100vh;position:relative;overflow:hidden;}
+    .hero>.hero-bg{width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:brightness(0.65) saturate(0.88);}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(160deg,rgba(28,21,18,0.05) 0%,rgba(28,21,18,0.15) 40%,rgba(28,21,18,0.75) 100%);}
+    .hero-content{position:absolute;bottom:0;left:0;right:0;padding:5rem 4rem;}
+    .hero-tag{display:inline-block;font-size:0.62rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;opacity:0;animation:rise 1s ease 0.3s forwards;}
+    .hero-title{font-family:'Geist',sans-serif;font-size:clamp(2.8rem,6vw,5.5rem);font-weight:800;line-height:1.0;color:var(--cream);letter-spacing:-0.03em;margin-bottom:1.4rem;max-width:850px;opacity:0;animation:rise 1s ease 0.5s forwards;}
+    .hero-sub{font-size:1rem;font-weight:300;color:rgba(240,234,216,0.65);opacity:0;animation:rise 1s ease 0.7s forwards;}
+    .hero-stats{position:absolute;bottom:4.5rem;right:4rem;display:flex;gap:3rem;opacity:0;animation:rise 1s ease 1s forwards;}
+    .hero-stat{text-align:right;}
+    .stat-n{font-family:'Geist',sans-serif;font-size:1.7rem;font-weight:700;color:var(--cream);line-height:1;display:block;}
+    .stat-l{font-size:0.58rem;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:rgba(215,239,255,0.4);}
+
+    .mq-wrap{overflow:hidden;padding:0.8rem 0;background:#E9F056;}
+    .mq{display:flex;gap:4rem;animation:marquee 32s linear infinite;width:max-content;}
+    .mi{font-size:0.63rem;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:#351E28;white-space:nowrap;display:flex;align-items:center;gap:2rem;}
+    .mi::after{content:'·';color:#FF5C34;font-size:1.1rem;opacity:0.7;}
+
+    /* RÉSUMÉ */
+    .section-resume{padding:8rem 4rem;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr;gap:7rem;align-items:center;}
+    .resume-left{position:sticky;top:6rem;display:flex;flex-direction:column;}
+    .resume-label{font-size:0.62rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--terra);display:block;margin-bottom:1.8rem;}
+    .resume-tagline{font-family:'Geist',sans-serif;font-size:clamp(1.6rem,2.4vw,2.2rem);font-weight:700;line-height:1.15;margin-bottom:2.5rem;color:var(--ink);letter-spacing:-0.02em;}
+    .resume-img{width:100%;object-fit:cover;filter:saturate(0.82);display:block;}
+    .resume-text{font-size:0.98rem;line-height:1.92;color:var(--muted);}
+    .resume-text p{margin-bottom:1.4rem;}
+    .resume-text p.bold{color:var(--ink);font-weight:600;}
+    .resume-text p:last-child{margin-bottom:0;}
+
+    /* PHOTO ROW */
+    .photo-wrap{width:100%;background:var(--cream);padding:0 0 2rem;}
+    .photo-label-row{padding:2rem 4rem 1.5rem;}
+    .photo-label-row span{font-size:0.62rem;font-weight:600;letter-spacing:0.28em;text-transform:uppercase;color:var(--muted);padding-bottom:1rem;border-bottom:1px solid var(--line);display:block;max-width:1180px;margin:0 auto;}
+    .photo-row{display:flex;gap:16px;padding:0 4rem;align-items:stretch;height:400px;}
+    .pc{flex:1;overflow:hidden;position:relative;background:var(--sage);}
+    .pc img{width:100%;height:100%;object-fit:cover;filter:saturate(0.82) brightness(0.96);transition:filter 0.4s;display:block;}
+    .pc:hover img{filter:saturate(0.96) brightness(1);}
+    .pc-label{position:absolute;bottom:0.8rem;left:0.9rem;font-size:0.55rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:rgba(215,239,255,0.7);}
+
+    /* SECTIONS */
+    .section-light{padding:8rem 4rem;max-width:1180px;margin:0 auto;}
+    .section-bg-white{background:var(--white);}
+    .section-bg-white .inner{max-width:1180px;margin:0 auto;padding:8rem 4rem;}
+    .sl-label{font-size:0.62rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--terra);display:block;margin-bottom:1.5rem;}
+    .sl-title{font-family:'Geist',sans-serif;font-size:clamp(1.9rem,2.8vw,2.6rem);font-weight:800;line-height:1.1;margin-bottom:2.5rem;letter-spacing:-0.02em;color:var(--ink);}
+    .sl-title em{font-style:normal;color:var(--terra);}
+    .sl-text{font-size:0.98rem;line-height:1.92;color:var(--muted);}
+    .sl-text p{margin-bottom:1.4rem;}
+    .sl-text p:last-child{margin-bottom:0;}
+    .sl-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:7rem;align-items:start;}
+    .sl-left{position:sticky;top:6rem;}
+
+    /* TRAIL PHOTOS — 3 sur une ligne, même hauteur */
+    .trail-row{display:flex;gap:16px;margin-top:3rem;height:380px;}
+    .trail-row .tp{flex:1;overflow:hidden;}
+    .trail-row .tp img{width:100%;height:100%;object-fit:cover;filter:saturate(0.85);transition:filter 0.4s;display:block;}
+    .trail-row .tp:hover img{filter:saturate(0.98);}
+
+    /* ILES PHOTOS — format 4:5 portrait */
+    .iles-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .iles-photos .ip{overflow:hidden;aspect-ratio:4/5;}
+    .iles-photos .ip img{width:100%;height:100%;object-fit:cover;filter:saturate(0.92) brightness(0.98);transition:filter 0.4s;display:block;}
+    .iles-photos .ip:hover img{filter:saturate(1) brightness(1);}
+
+    /* MAISON — 7 photos */
+    .maison-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:3rem;}
+    .mp{overflow:hidden;}
+    .mp img{width:100%;height:260px;object-fit:cover;filter:saturate(0.88);transition:filter 0.4s,transform 0.5s;display:block;}
+    .mp:hover img{filter:saturate(1);transform:scale(1.03);}
+    .mp.tall{grid-row:span 2;}
+    .mp.tall img{height:100%;}
+    .mp.wide{grid-column:span 2;}
+    .mp.wide img{height:260px;}
+
+    /* REPAS */
+    .repas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:3rem;}
+    .rp img{width:100%;height:280px;object-fit:cover;filter:saturate(0.88);display:block;transition:filter 0.4s;}
+    .rp:hover img{filter:saturate(1);}
+
+    /* PROGRAMME */
+    .section-prog{background:#AEB8A0;padding:8rem 4rem;}
+    .prog-inner{max-width:1180px;margin:0 auto;}
+    .prog-header{display:grid;grid-template-columns:1fr 1fr;gap:6rem;margin-bottom:5rem;padding-bottom:4rem;border-bottom:1px solid rgba(240,234,216,0.08);align-items:end;}
+    .prog-title{font-family:'Geist',sans-serif;font-size:clamp(2rem,3.8vw,3.2rem);font-weight:800;line-height:1.0;color:var(--velvet);letter-spacing:-0.03em;}
+    .prog-title em{font-style:normal;color:var(--gold);}
+    .prog-note{font-size:0.82rem;line-height:1.8;color:rgba(215,239,255,0.4);}
+    .jours{display:flex;flex-direction:column;}
+    .jour{display:grid;grid-template-columns:160px 1fr;gap:4rem;padding:2.5rem 0;border-bottom:1px solid rgba(53,30,40,0.1);transition:background 0.2s,padding 0.2s,margin 0.2s;}
+    .jour:hover{background:rgba(240,234,216,0.03);margin:0 -2rem;padding-left:2rem;padding-right:2rem;}
+    .jour-num{font-family:'Geist',sans-serif;font-size:2.8rem;font-weight:800;color:rgba(240,234,216,0.06);line-height:1;display:block;}
+    .jour-date{font-size:0.58rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:rgba(215,239,255,0.25);margin-top:0.3rem;display:block;}
+    .jour-titre{font-family:'Geist',sans-serif;font-size:1.15rem;font-weight:700;color:var(--cream);margin-bottom:1rem;}
+    .jour-items{display:flex;flex-direction:column;gap:0.42rem;}
+    .ji{font-size:0.86rem;color:rgba(215,239,255,0.45);line-height:1.6;padding-left:1rem;position:relative;}
+    .ji::before{content:'';position:absolute;left:0;top:0.58em;width:4px;height:1px;background:rgba(240,234,216,0.15);}
+    .ji.key{color:rgba(240,234,216,0.85);font-weight:500;}
+    .ji.key::before{background:var(--gold);width:6px;}
+    .note{font-size:0.74rem;color:rgba(215,239,255,0.25);margin-left:0.3rem;}
+
+    /* TARIFS */
+    .infos-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;}
+    .info-block{margin-bottom:2.5rem;}
+    .info-label{font-size:0.62rem;font-weight:600;letter-spacing:0.26em;text-transform:uppercase;color:var(--terra);display:block;margin-bottom:0.9rem;}
+    .info-text{font-size:0.93rem;line-height:1.82;color:var(--muted);}
+    .incl-list{list-style:none;}
+    .incl-list li{font-size:0.9rem;color:var(--muted);line-height:1.6;padding:0.75rem 0;border-bottom:1px solid var(--line);display:flex;gap:0.9rem;align-items:baseline;}
+    .incl-list li::before{content:'✓';color:var(--sage);font-size:0.72rem;flex-shrink:0;font-weight:700;}
+    .excl-list li::before{content:'—';color:rgba(122,112,96,0.35);}
+    .tarifs-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:2rem 0 3rem;}
+    .tarif{background:#D7EFFF;padding:2.8rem;transition:background 0.2s;}
+    .tarif:hover{background:var(--white);}
+    .tarif.featured{background:#351E28;}
+    .tarif.featured:hover{background:#4a2a38;}
+    .tarif-tag{font-size:0.58rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--terra);display:block;margin-bottom:1rem;}
+    .tarif.featured .tarif-tag{color:rgba(210,191,129,0.7);}
+    .tarif-name{font-family:'Geist',sans-serif;font-size:1.35rem;font-weight:700;margin-bottom:0.5rem;}
+    .tarif.featured .tarif-name{color:var(--cream);}
+    .tarif-desc{font-size:0.83rem;line-height:1.65;color:var(--muted);margin-bottom:2.5rem;}
+    .tarif.featured .tarif-desc{color:rgba(215,239,255,0.5);}
+    .tarif-price{font-family:'Geist',sans-serif;font-size:3.3rem;font-weight:800;line-height:1;}
+    .tarif.featured .tarif-price{color:var(--cream);}
+    .tarif-unit{font-size:0.82rem;color:var(--muted);}
+    .tarif.featured .tarif-unit{color:rgba(215,239,255,0.4);}
+    .tarif-note{font-size:0.72rem;color:var(--muted);margin:0.3rem 0 2.5rem;}
+    .tarif.featured .tarif-note{color:rgba(215,239,255,0.3);}
+    .btn{display:inline-flex;align-items:center;gap:0.7rem;font-family:'Geist',sans-serif;font-size:0.68rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;padding:0.88rem 1.7rem;text-decoration:none;transition:all 0.2s;border:none;cursor:pointer;}
+    .btn-velvet{background:var(--velvet);color:var(--cream);} .btn-velvet:hover{background:var(--terra);gap:1.1rem;}
+    .btn-cream{background:var(--cream);color:var(--velvet);} .btn-cream:hover{background:var(--gold);gap:1.1rem;}
+    .annulation{display:grid;grid-template-columns:1fr 1fr;gap:5rem;padding-top:3rem;border-top:1px solid var(--line);}
+    .annul-label{font-size:0.62rem;font-weight:600;letter-spacing:0.26em;text-transform:uppercase;color:var(--terra);display:block;margin-bottom:1.2rem;}
+    .annul-list{list-style:none;}
+    .annul-list li{font-size:0.88rem;color:var(--muted);line-height:1.6;padding:0.65rem 0;border-bottom:1px solid var(--line);display:flex;gap:0.9rem;}
+    .annul-list li::before{content:'—';color:rgba(122,112,96,0.25);flex-shrink:0;}
+
+    .section-reserver{position:relative;overflow:hidden;}
+    .reserver-bg{position:absolute;inset:0;}
+    .reserver-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(0.3) saturate(0.5);}
+    .reserver-inner{position:relative;z-index:2;padding:9rem 4rem;text-align:center;max-width:680px;margin:0 auto;}
+    .reserver-tag{font-size:0.62rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:2rem;}
+    .reserver-title{font-family:'Geist',sans-serif;font-size:clamp(2.8rem,5.5vw,4.8rem);font-weight:800;line-height:1;color:var(--cream);letter-spacing:-0.03em;margin-bottom:1.8rem;}
+    .reserver-title em{font-style:normal;color:var(--gold);}
+    .reserver-text{font-size:0.98rem;line-height:1.82;color:rgba(240,234,216,0.55);margin-bottom:3rem;}
+    .process{display:flex;justify-content:center;border:1px solid rgba(240,234,216,0.08);margin-bottom:3rem;}
+    .process-step{padding:1.4rem 1.8rem;flex:1;border-right:1px solid rgba(240,234,216,0.06);display:flex;flex-direction:column;align-items:center;gap:0.4rem;}
+    .process-step:last-child{border-right:none;}
+    .process-n{font-family:'Geist',sans-serif;font-size:1.4rem;font-weight:800;color:var(--gold);line-height:1;}
+    .process-l{font-size:0.56rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(215,239,255,0.3);text-align:center;}
+    .reserver-note{margin-top:1.4rem;font-size:0.7rem;color:rgba(240,234,216,0.2);}
+
+    footer{background:#1e0f17;padding:1.5rem 4rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(240,234,216,0.04);}
+    .footer-logo img{height:44px;width:auto;filter:invert(1);opacity:0.2;}
+    .footer-tag{font-size:0.82rem;font-weight:500;color:rgba(240,234,216,0.12);}
+    .footer-email{font-size:0.68rem;color:rgba(240,234,216,0.2);text-decoration:none;}
+
+    @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity 0.7s ease,transform 0.7s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+
+    @media(max-width:768px){
+      nav{padding:0.8rem 1.5rem;} .nav-link{display:none;} .nav-logo img{height:40px;} .hamburger{display:flex;}
+      .hero-content{padding:2rem 1.5rem 3rem;} .hero-title{font-size:2rem;} .hero-sub{font-size:0.88rem;}
+      .hero-stats{position:static;display:flex;justify-content:flex-start;padding:0 1.5rem 2rem;gap:2rem;opacity:1 !important;animation:none;}
+      .mq-wrap{display:none;}
+      .section-resume{grid-template-columns:1fr;gap:2rem;padding:4rem 1.5rem;} .resume-left{position:static;} .resume-img{max-height:320px;}
+      .photo-label-row{padding:1.5rem 1.5rem 1rem;}
+      .photo-row{flex-direction:column;height:auto;padding:0 1.5rem;gap:8px;} .pc{height:220px;flex:none;}
+      .section-light{padding:4rem 1.5rem;} .section-bg-white .inner{padding:4rem 1.5rem;}
+      .sl-grid{grid-template-columns:1fr;gap:2rem;} .sl-left{position:static;} .sl-title{font-size:1.6rem;}
+      .trail-row{flex-direction:column;height:auto;gap:8px;} .trail-row .tp img{height:220px;}
+      .iles-photos{grid-template-columns:1fr 1fr;gap:8px;}
+      .maison-grid{grid-template-columns:1fr;gap:8px;} .mp img{height:220px;} .mp.tall{grid-row:span 1;} .mp.tall img{height:220px;} .mp.wide{grid-column:span 1;} .mp.wide img{height:220px;}
+      .repas-grid{grid-template-columns:1fr 1fr;gap:8px;} .rp img{height:180px;}
+      .section-prog{padding:4rem 1.5rem;} .prog-header{grid-template-columns:1fr;gap:1.5rem;} .prog-title{font-size:1.8rem;}
+      .jour{grid-template-columns:50px 1fr;gap:1rem;padding:1.5rem 0;} .jour-num{font-size:1.8rem;} .jour:hover{margin:0;padding-left:0;padding-right:0;}
+      .infos-grid{grid-template-columns:1fr;gap:2rem;} .tarifs-grid{grid-template-columns:1fr;} .annulation{grid-template-columns:1fr;gap:2rem;}
+      .reserver-inner{padding:5rem 1.5rem;} .reserver-title{font-size:2.2rem;} .process{flex-wrap:wrap;} .process-step{flex:1 1 45%;}
+      footer{flex-direction:column;gap:0.8rem;text-align:center;padding:1.5rem;} .footer-logo img{height:36px;}
+    }
+
+    .hamburger{display:none;background:none;border:none;cursor:pointer;font-size:1.4rem;color:var(--velvet);padding:0.3rem;z-index:100;order:-1;}
+    .mobile-menu{display:none;position:fixed;inset:0;background:var(--cream);z-index:999;flex-direction:column;align-items:center;justify-content:center;}
+    .mobile-menu.open{display:flex;}
+    .mobile-menu-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;font-size:1.8rem;cursor:pointer;color:var(--velvet);}
+    .mobile-menu-nav{display:flex;flex-direction:column;align-items:center;gap:2rem;}
+    .mobile-menu-nav a{font-size:1.4rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--velvet);text-decoration:none;}
+    .mobile-menu-nav a:hover{opacity:0.6;}
+    .mobile-menu-nav .mobile-cta{background:var(--velvet);color:var(--cream);padding:1rem 2.5rem;font-size:1rem;}
+
+    .form-group{margin-bottom:1.2rem;}
+    .form-label{display:block;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(215,239,255,0.7);margin-bottom:0.5rem;}
+    .form-input{width:100%;background:rgba(215,239,255,0.08);border:1px solid rgba(215,239,255,0.25);color:var(--cream);padding:0.75rem 1rem;font-size:0.88rem;font-family:inherit;box-sizing:border-box;outline:none;transition:border 0.2s;}
+    .form-input:focus{border-color:rgba(215,239,255,0.6);}
+    .form-input option{background:#2a1a22;color:var(--cream);}
+    textarea.form-input{resize:vertical;}
+
+    .reserver-steps{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:2.5rem;max-width:480px;margin-left:auto;margin-right:auto;}
+    .rstep{text-align:center;border:1px solid #FF5C34;padding:0.7rem 1rem;margin-right:-1px;margin-bottom:-1px;}
+    .rstep-num{display:block;font-size:0.58rem;font-weight:700;letter-spacing:0.2em;color:#FF5C34;margin-bottom:0.2rem;}
+    .rstep-text{font-size:0.65rem;font-weight:500;letter-spacing:0.05em;color:rgba(240,234,216,0.65);}
+    .rstep-sep{display:none;}
+
+    #sport .sl-label{color:#351E28 !important;}
+    #sport .sl-title{color:#351E28 !important;}
+    #sport .sl-title em{color:#D7EFFF !important;}
+    #sport .sl-text p{color:rgba(53,30,40,0.75) !important;}
+    #sport .tp img{filter:saturate(0.9) brightness(0.92);}
+
+    #experience .sl-label{color:#351E28 !important;}
+    #experience .sl-title{color:#351E28 !important;}
+    #experience .sl-title em{color:#351E28 !important;}
+    #experience .sl-text p{color:rgba(53,30,40,0.8) !important;}
+    #experience .resume-img{filter:none;}
+
+    #programme .prog-title{color:#351E28 !important;}
+    #programme .prog-title em{color:#351E28 !important;}
+    #programme .prog-note{color:rgba(53,30,40,0.65) !important;}
+    #programme .jour-num{color:#FF5C34 !important;}
+    #programme .jour-da{color:#FF5C34 !important;}
+    #programme .jour-titre{color:#FF5C34 !important;}
+    #programme .ji{color:rgba(53,30,40,0.65) !important;}
+    #programme .ji.key{color:#351E28 !important; font-weight:600;}
+    #programme .jour{background:transparent !important;}
+    #programme .jour:hover{background:rgba(53,30,40,0.06) !important;}
+    #programme .prog-header{border-bottom-color:rgba(53,30,40,0.15) !important;}
+
+    #tarifs .sl-title{color:#D7EFFF !important;}
+    #tarifs .sl-title em{color:#E9F056 !important;}
+    #tarifs .sl-label{color:#E9F056 !important;}
+    #tarifs .tarif{background:#4a2a38 !important;}
+    #tarifs .tarif.featured{background:#1e0f17 !important;}
+    #tarifs .tarif-tag{color:#E9F056 !important;}
+    #tarifs .tarif-name{color:#D7EFFF !important;}
+    #tarifs .tarif-desc{color:rgba(215,239,255,0.5) !important;}
+    #tarifs .tarif-price{color:#D7EFFF !important;}
+    #tarifs .tarif-unit{color:rgba(215,239,255,0.4) !important;}
+    #tarifs .tarif-note{color:rgba(215,239,255,0.3) !important;}
+    #tarifs .info-label{color:#E9F056 !important;}
+    #tarifs .info-text{color:rgba(215,239,255,0.65) !important;}
+    #tarifs .incl-list li{color:rgba(215,239,255,0.65) !important; border-bottom-color:rgba(215,239,255,0.1) !important;}
+    #tarifs .incl-list li::before{color:#FF5C34 !important;}
+    #tarifs .excl-list li::before{color:rgba(215,239,255,0.3) !important;}
+    #tarifs .tarif:hover{background:#5a3a48 !important;}
+
+    #repas .sl-label{color:#351E28 !important;}
+    #repas .sl-title{color:#351E28 !important;}
+    #repas .sl-title em{color:#351E28 !important;}
+    #repas .rp-text p{color:rgba(53,30,40,0.75) !important;}
+  </style>
+</head>
+<body>
+
+  <nav>
+    <button class="hamburger" id="hamburgerBtn" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+    <a href="index.html" class="nav-logo"><img src="images/img_00.png" alt="Parallel"></a>
+    <div class="nav-links">
+      <a href="#sport" class="nav-link">Sport</a>
+      <a href="#iles" class="nav-link">Les îles</a>
+      <a href="#maison" class="nav-link">La maison</a>
+      <a href="#repas" class="nav-link">Menu</a>
+      <a href="#programme" class="nav-link">Programme</a>
+      <a href="#tarifs" class="nav-link">Tarifs</a>
+      <a href="https://porquerolles-adventures.netlify.app/" title="English" style="font-size:1.3rem;line-height:1;text-decoration:none;opacity:0.75;transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">🇬🇧</a>
+      <a href="#reserver" class="nav-cta">Réserver →</a>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" onclick="toggleMenu()">&#10005;</button>
+    <nav class="mobile-menu-nav">
+      <a href="#programme" onclick="toggleMenu()">Programme</a>
+      <a href="#ile" onclick="toggleMenu()">L'île</a>
+      <a href="#maison" onclick="toggleMenu()">La maison</a>
+      <a href="#repas" onclick="toggleMenu()">Repas</a>
+      <a href="#tarifs" onclick="toggleMenu()">Tarifs</a>
+      <a href="#reserver" onclick="toggleMenu()" class="mobile-cta">Réserver →</a>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <img class="hero-bg" src="images/img_01.jpg" alt="Archipel des îles d'Or">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-tag">Parallel · Porquerolles · Septembre 2026</p>
+      <h1 class="hero-title">L'archipel des îles d'Or</h1>
+      <p class="hero-sub">Porquerolles et Port-Cros — trail, mer, tables partagées. 22 — 27 septembre 2026.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="stat-n">5</span><span class="stat-l">Nuits</span></div>
+      <div class="hero-stat"><span class="stat-n">10</span><span class="stat-l">Places</span></div>
+    </div>
+  </section>
+
+  <div class="mq-wrap">
+    <div class="mq">
+      <div class="mi">Trail Running</div><div class="mi">Porquerolles</div>
+      <div class="mi">Port-Cros</div><div class="mi">22 — 27 Septembre 2026</div>
+      <div class="mi">Parc National Marin</div><div class="mi">10 Participants</div>
+      <div class="mi">Trail Running</div><div class="mi">Porquerolles</div>
+      <div class="mi">Port-Cros</div><div class="mi">22 — 27 Septembre 2026</div>
+      <div class="mi">Parc National Marin</div><div class="mi">10 Participants</div>
+    </div>
+  </div>
+
+  <!-- RÉSUMÉ — premier paragraphe en gras, image falaise crique -->
+  <section class="section-resume reveal">
+    <div class="resume-left">
+      <span class="resume-label">L'expérience</span>
+      <h2 class="resume-tagline">Ce qui<br>vous attend</h2>
+      <img class="resume-img" src="images/img_02.jpg" alt="Falaise et crique turquoise Porquerolles" style="aspect-ratio:3/4;object-fit:cover;object-position:center;">
+    </div>
+    <div class="resume-text">
+      <p>Voici cinq jours d'aventure, entre trail, mer et rencontres, au cœur de l'archipel des îles d'Or, de Porquerolles à Port-Cros. Une expérience sportive complète, à la découverte d'un parc national riche en espèces protégées. Au programme : <strong>trail running</strong>, randonnée et <strong>temps de récupération</strong>.</p>
+      <p>Les efforts mèneront au sommet des falaises, où les panoramas donnent l'impression d'être seul sur l'île. Les sentiers de terre rouge guideront ensuite vers des criques aux eaux turquoise, propices au rafraîchissement.</p>
+      <p>Ce séjour est conçu pour offrir une <strong>expérience équilibrée</strong> — se challenger physiquement tout en s'imprégnant pleinement du lieu et de sa richesse naturelle. Le coach veillera à la sécurité du groupe tout au long du parcours et partagera ses connaissances de cet environnement singulier et de ses habitants.</p>
+      <p>A la maison, le petit déjeuner est servi avant le départ en sortie. Vous emmenez un pique nique pour la journée et le soir les repas se déroulent au restaurant.</p>
+      <p>Le groupe séjourne dans une maison privée imaginée par le fils d'un architecte emblématique du modernisme français. Baignée de lumière dès le matin, elle se situe au bord de l'eau, dans l'anse du port de Porquerolles.</p>
+      <p style="color:var(--ink);font-weight:600;font-size:1.05rem;">Prêt(e) à tenter l'expérience ?</p>
+    </div>
+  </section>
+
+  <!-- PHOTO ROW — trail girl, villa nuit, food apero, trail_porq_3 (pins/plage) -->
+  <div class="photo-wrap reveal">
+    <div class="photo-label-row"><span>Porquerolles · Port-Cros · La maison</span></div>
+    <div class="photo-row">
+      <div class="pc">
+        <img src="images/img_03.jpg" alt="Trail running Porquerolles">
+        <span class="pc-label">Trail · Porquerolles</span>
+      </div>
+      <div class="pc">
+        <img src="images/img_04.jpg" alt="Villa terrasse nuit">
+        <span class="pc-label">Repas · Partage</span>
+      </div>
+      <div class="pc">
+        <img src="images/img_05.jpg" alt="Tables partagées" style="object-position:center 30%;">
+        <span class="pc-label">Plages Porquerolles</span>
+      </div>
+      <div class="pc">
+        <img src="images/img_06.jpg" alt="Plage et pins Porquerolles" style="object-position:center 30%;">
+        <span class="pc-label">Terrasse · Maison</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-prog" id="programme">
+    <div class="prog-inner">
+      <div class="prog-header reveal">
+        <h2 class="prog-title">Programme <em>jour par jour.</em></h2>
+        <p class="prog-note">Le programme ci-dessous donne une idée de ce à quoi le séjour ressemblera. Il est susceptible d'être modifié en fonction des conditions météorologiques ou autres.</p>
+      </div>
+      <div class="jours">
+        <div class="jour reveal"><div><span class="jour-num">01</span><span class="jour-date">Mardi 22 sept.</span></div>
+          <div><h3 class="jour-titre">Arrivée</h3><div class="jour-items">
+            <div class="ji">Arrivée à partir de 17h</div>
+            <div class="ji key">Agathe vous accueille à la maison</div>
+            <div class="ji key">Repas au restaurant partenaire</div>
+          </div></div>
+        </div>
+        <div class="jour reveal"><div><span class="jour-num">02</span><span class="jour-date">Mercredi 23 sept.</span></div>
+          <div><h3 class="jour-titre">Trail Cap des Mèdes</h3><div class="jour-items">
+            <div class="ji">Petit-déjeuner à la maison</div>
+            <div class="ji key">Départ pour sortie trail — environ 3h (15 km, 500 m D+)</div>
+            <div class="ji">Pique-nique emporté</div>
+            <div class="ji">Après-midi libre sur l'île</div>
+            <div class="ji key">Repas au restaurant partenaire</div>
+          </div></div>
+        </div>
+        <div class="jour reveal"><div><span class="jour-num">03</span><span class="jour-date">Jeudi 24 sept.</span></div>
+          <div><h3 class="jour-titre">Randonnée 1</h3><div class="jour-items">
+            <div class="ji">Petit-déjeuner à la maison</div>
+            <div class="ji key">Départ pour randonnée — environ 3-4h</div>
+            <div class="ji">Pique-nique emporté</div>
+            <div class="ji">Après-midi libre sur l'île</div>
+            <div class="ji key">Repas au restaurant partenaire</div>
+          </div></div>
+        </div>
+        <div class="jour reveal"><div><span class="jour-num">04</span><span class="jour-date">Vendredi 25 sept.</span></div>
+          <div><h3 class="jour-titre">Trail Port-Cros</h3><div class="jour-items">
+            <div class="ji">Petit-déjeuner à la maison</div>
+            <div class="ji key">Embarcation pour Port-Cros — deuxième sortie trail (15 km, 500 m D+, 3-4h)</div>
+            <div class="ji">Pique-nique emporté</div>
+            <div class="ji">Retour sur Porquerolles dans l'après-midi</div>
+            <div class="ji">Repas libre sur l'île <span class="note">(non inclus)</span></div>
+          </div></div>
+        </div>
+        <div class="jour reveal"><div><span class="jour-num">05</span><span class="jour-date">Samedi 26 sept.</span></div>
+          <div><h3 class="jour-titre">Randonnée 2</h3><div class="jour-items">
+            <div class="ji">Petit-déjeuner à la maison</div>
+            <div class="ji key">Départ pour randonnée sur l'île de Porquerolles — environ 3-4h</div>
+            <div class="ji">Pique-nique emporté</div>
+            <div class="ji">Après-midi libre sur l'île</div>
+            <div class="ji key">Dernier repas au restaurant partenaire</div>
+          </div></div>
+        </div>
+        <div class="jour reveal"><div><span class="jour-num">06</span><span class="jour-date">Dimanche 27 sept.</span></div>
+          <div><h3 class="jour-titre">Départ</h3><div class="jour-items">
+            <div class="ji">Petit-déjeuner à la maison</div>
+            <div class="ji">Départ avant 11h</div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPORT — photos: trail_porq_2 + rando_oliviers + plage_baigneurs -->
+  <section class="section-light" id="sport" style="background:#FF5C34;">
+    <div class="sl-grid reveal">
+      <div class="sl-left">
+        <span class="sl-label">Le mouvement</span>
+        <h2 class="sl-title">L'esprit <em>Sport.</em></h2>
+      </div>
+      <div class="sl-text">
+        <p>Plusieurs pratiques sportives rythment ce séjour. Cette alternance permet de mobiliser différentes ressources du corps sans s'épuiser, et de découvrir les îles à des rythmes variés. L'objectif n'est pas la performance dans une seule discipline, mais une expérience équilibrée, bénéfique et durable.</p>
+        <p>Le Trail Running c'est un sport sauvage. Un moment dédié à l'exploration des milieux et à notre liberté de suivre d'autres chemins. Un moyen d'observer un territoire, que le guide saura aussi raconter. Cette immersion en pleine nature a des penchants addictifs. L'effort est de taille dans les montées, et dans les jambes mais l'adrénaline de la descente en vaut la peine.</p>
+        <p>Chaque sortie offre un nouveau terrain de jeu pour le groupe. Encadrés par un professionnel de la pratique, chacun avance à son rythme et c'est le terrain qui fixe le tempo. L'équipe se forme sur les sentiers. À Porquerolles, le terrain varie entre garrigue, falaises, forêt de pins, maquis. Les points de vue sur les vallons et la Méditerranée sont des récompenses exceptionnelles, peut-être plus encore que la baignade d'après course.</p>
+      </div>
+    </div>
+    <div class="trail-row reveal">
+      <div class="tp"><img src="images/img_07.jpg" alt="Trail groupe sentier Porquerolles"></div>
+      <div class="tp"><img src="images/img_08.jpg" alt="Randonneurs champs oliviers Porquerolles"></div>
+      <div class="tp"><img src="images/img_09.jpg" alt="Baigneurs plage Porquerolles"></div>
+    </div>
+  </section>
+
+  <!-- ILES — 4 photos format 4:5 portrait -->
+  <div class="section-bg-white" id="iles">
+    <div class="inner">
+      <div class="reveal">
+        <span class="sl-label">Le territoire</span>
+        <h2 class="sl-title">L'archipel des <em>îles d'Or.</em></h2>
+      </div>
+      <div class="sl-grid reveal" style="margin-top:3rem;">
+        <div class="sl-text">
+          <p>Au large de la commune d'Hyères, on aperçoit trois îles au loin : Port-Cros, Porquerolles et le Levant. Avant reliées au massif des Maures, à la Corse et à la Sardaigne, elles ont été isolées du continent il y a 20 000 ans par la montée progressive des eaux après la fonte des glaces. Elles forment aujourd'hui le cœur du Parc national de Port-Cros.</p>
+          <p>Porquerolles et Port-Cros ont été occupées par de nombreux peuples au fil des siècles — Celtes, Ligures, Phocéens, Romains. Comme sur toutes les îles de Méditerranée, les habitants subirent les pillages des pirates. Les forts encore debout aujourd'hui témoignent de ce passé mouvementé.</p>
+          <p>Aujourd'hui l'ambiance est singulière à Porquerolles. La circulation automobile y est interdite et on s'y déplace à pied ou en vélo. Le soir, quand le ferry récupère les derniers visiteurs, l'île nous appartient. Les sentiers dans la garrigue nous emmènent sur les hauteurs de l'île, avec des points de vue dans lesquels la civilisation disparaît.</p>
+          <p>Autrefois appelée la Messé — île du milieu — Port-Cros doit son nom à la forme en creux de son petit port. La plus montagneuse des trois îles, ses côtes rocheuses forment au sud des falaises abruptes. Aux alentours de 1930, Port-Cros devient la destination favorite des écrivains et des artistes — Paul Valéry, André Malraux, André Gide. Nombreux cherchent un endroit calme loin du bruit parisien pour se reposer en admirant de magnifiques paysages.</p>
+          
+        </div>
+        <div>
+          <div class="iles-photos">
+            <div class="ip"><img src="images/img_10.jpg" alt="Port Porquerolles coucher de soleil"></div>
+            <div class="ip"><img src="images/img_11.jpg" alt="Architecture Porquerolles"></div>
+            <div class="ip"><img src="images/img_12.jpg" alt="Église et place Porquerolles"></div>
+            <div class="ip"><img src="images/img_13.jpg" alt="Rue Porquerolles"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAISON — 7 photos (sans villa_porqui_19, 12, 15) -->
+  <section class="section-light" id="maison">
+    <div class="reveal">
+      <span class="sl-label">L'hébergement</span>
+      <h2 class="sl-title">La <em>maison.</em></h2>
+    </div>
+    <div class="sl-grid reveal" style="margin-top:2rem;">
+      <div class="sl-text">
+        <p>Villa imaginée en 1970 par Émile David, fils de Léon David qui co-signa la Villa Noailles avec Robert Mallet-Stevens. Située dans l'anse du port de Porquerolles, au bord de l'eau. Baignée de lumière dès le matin.</p>
+        <p>5 chambres pour 10 personnes. Une chambre avec salle de bain privée et quatre autres avec deux salles de bain partagées. Toutes les chambres peuvent être aménagées en lits simples ou lit double. Une grande terrasse extérieure pour les repas partagés. Divers endroits pour s'installer et lire. Un jardin.</p>
+        <p>C'est ici qu'on rentre après les sorties. Qu'on mange, qu'on se raconte la journée.</p>
+      </div>
+      <div></div>
+    </div>
+    <div class="maison-grid reveal">
+      <div class="mp tall"><img src="images/img_14.jpg" alt="Villa porte terrasse"></div>
+      <div class="mp"><img src="images/img_15.jpg" alt="Table dressée intérieur"></div>
+      <div class="mp"><img src="images/img_16.jpg" alt="Intérieur villa vue mer"></div>
+      <div class="mp wide"><img src="images/img_17.jpg" alt="Villa extérieur jardin"></div>
+      <div class="mp"><img src="images/img_18.jpg" alt="Vue villa"></div>
+      <div class="mp"><img src="images/img_19.jpg" alt="Cuisine"></div>
+      <div class="mp"><img src="images/img_20.jpg" alt="Salle de bain"></div>
+    </div>
+  </section>
+
+  <!-- REPAS — tasses_cafe remplace food1 -->
+  <div class="section-bg-white" id="repas" style="background:#E9F056;">
+    <div class="inner">
+      <div class="sl-grid reveal">
+        <div class="sl-left">
+          <span class="sl-label">La table</span>
+          <h2 class="sl-title">Les <em>repas.</em></h2>
+          <div class="sl-text">
+            <p>Les petits déjeuners sont servis tôt — sucrés et salés — pour partir avant la chaleur. Quatre pique-niques sont prévus, à emporter sur les sentiers. Quatre dîners sont servis chez notre restaurant partenaire.</p>
+            <p>Un déjeuner et un dîner ne sont pas inclus — l'occasion d'aller découvrir ce que les autres restaurateurs de l'île proposent.</p>
+          </div>
+        </div>
+        <div>
+          <div class="repas-grid">
+            <div class="rp"><img src="images/img_21.jpg" alt="Toast tomates"></div>
+            <div class="rp"><img src="images/img_22.jpg" alt="Poisson méditerranéen"></div>
+            <div class="rp"><img src="images/img_23.jpg" alt="Légumes"></div>
+            
+            
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRAMME -->
+
+  <section class="section-light" id="tarifs" style="background:#351E28;">
+    <h2 class="sl-title reveal" style="margin-bottom:4rem;padding-bottom:2rem;border-bottom:1px solid var(--line);">Tarifs &amp; <em>réservation.</em></h2>
+    <div class="infos-grid reveal">
+      <div>
+        <div class="info-block"><span class="info-label">Niveau sportif</span><p class="info-text">Courir régulièrement avec quelques sorties en dénivelé dans les jambes. Pas besoin d'avoir fait de marathons ou ultra-trails.</p></div>
+        <div class="info-block"><span class="info-label">Comment venir</span><p class="info-text">Ferry depuis La Tour Fondue, Hyères. Traversée d'environ 20 minutes.</p></div>
+        <div class="info-block"><span class="info-label">Assurance</span><p class="info-text">Vérifiez que votre assurance personnelle ou carte bancaire couvre les activités sportives en pleine nature et le rapatriement. Si ce n'est pas le cas, une assurance voyage est recommandée.</p></div>
+      </div>
+      <div>
+        <div class="info-block"><span class="info-label">Ce qui est inclus</span>
+          <ul class="incl-list">
+            <li>L'encadrement des activités sportives par des professionnels — trail &amp; randonnée</li>
+            <li>Le logement : 5 nuits sur l'île en résidence privée d'architecte</li>
+            <li>Les tables partagées (hors boissons) : 5 petits déjeuners, 4 pique-niques et 4 dîners</li>
+            <li>L'excursion sur l'île de Port-Cros en bateau</li>
+          </ul>
+        </div>
+        <div class="info-block" style="margin-top:2rem;"><span class="info-label">Non inclus</span>
+          <ul class="incl-list excl-list">
+            <li>Transport jusqu'à Porquerolles en ferry depuis La Tour Fondue, Hyères (~35€ aller-retour)</li>
+            <li>1 dîner libre sur l'île</li>
+            <li>Les snacks durant les trails</li>
+            <li>Les boissons</li>
+            <li>Dépenses personnelles</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="reveal" style="font-size:0.84rem;color:var(--muted);margin:3rem 0 0.5rem;font-style:italic;">10 places disponibles — Chambres de deux à partager. Salles de bain partagées.</p>
+    <p class="reveal" style="font-size:0.84rem;color:var(--muted);margin-bottom:2rem;font-style:italic;">Les chambres peuvent être aménagées en deux lits simples ou un lit double.</p>
+    <div class="tarifs-grid reveal" style="grid-template-columns:1fr;">
+      <div class="tarif">
+        <span class="tarif-tag">Chambre standard</span>
+        <h3 class="tarif-name">Salle de bain partagée</h3>
+        <p class="tarif-note">Acompte de 35% à la réservation</p>
+        <a href="#reserver" class="btn btn-velvet">Réserver →</a>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="section-reserver" id="reserver">
+    <div class="reserver-bg"><img src="images/img_24.jpg" alt=""></div>
+    <div class="reserver-content">
+      <div class="reserver-inner">
+        <p class="reserver-label" style="font-family:'Geist',sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;">22 — 27 SEPTEMBRE 2026 · PORQUEROLLES</p>
+        <h2 class="reserver-title">L'île<br><em>vous attend.</em></h2>
+
+        <!-- Étapes -->
+        <div class="reserver-steps">
+          <div class="rstep"><span class="rstep-num">01</span><span class="rstep-text">Formulaire</span></div>
+          
+          <div class="rstep"><span class="rstep-num">02</span><span class="rstep-text">Acompte 35%</span></div>
+          
+          <div class="rstep"><span class="rstep-num">03</span><span class="rstep-text">Confirmation email</span></div>
+          
+          <div class="rstep"><span class="rstep-num">04</span><span class="rstep-text">Solde avant le 22 août</span></div>
+          
+          <div class="rstep"><span class="rstep-num">05</span><span class="rstep-text">Porquerolles 22 sept.</span></div>
+        </div>
+
+        <!-- Bouton -->
+        <button class="btn btn-cream" id="openFormBtn" style="font-size:0.76rem;padding:1.1rem 2.8rem;"
+          onclick="document.getElementById('openFormBtn').style.display='none';document.getElementById('reservForm').style.display='block';">
+          Je suis intéressé(e) →
+        </button>
+
+        <!-- Formulaire -->
+        <div id="reservForm" style="display:none;margin-top:2.5rem;text-align:left;background:rgba(215,239,255,0.07);border:1px solid rgba(215,239,255,0.2);padding:2.5rem;max-width:540px;margin-left:auto;margin-right:auto;">
+          <h3 style="font-size:1rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--cream);margin-bottom:2rem;text-align:center;">Votre inscription</h3>
+
+          <div class="form-group">
+            <label class="form-label">Prénom *</label>
+            <input type="text" id="f-prenom" class="form-input" placeholder="Sophie">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nom *</label>
+            <input type="text" id="f-nom" class="form-input" placeholder="Martin">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Adresse email *</label>
+            <input type="email" id="f-email" class="form-input" placeholder="sophie@email.com">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Niveau sportif — Nombre de sorties course à pied par semaine *</label>
+            <select id="f-sorties" class="form-input">
+              <option value="">-- Choisir --</option>
+              <option value="1">1 sortie / semaine</option>
+              <option value="2-3">2–3 sorties / semaine</option>
+              <option value="4+">4 sorties ou plus / semaine</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">As-tu déjà fait du trail running ? *</label>
+            <select id="f-trail" class="form-input">
+              <option value="">-- Choisir --</option>
+              <option value="non">Non, jamais</option>
+              <option value="quelques">Quelques sorties trail</option>
+              <option value="regulier">Oui, régulièrement</option>
+              <option value="competition">Oui, en compétition</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Questions ou remarques</label>
+            <textarea id="f-questions" class="form-input" rows="3" placeholder="Régime alimentaire, questions logistiques, vous venez seul(e) ou en duo..."></textarea>
+          </div>
+
+          <p id="form-error" style="color:#e07070;font-size:0.8rem;margin-bottom:1rem;display:none;">Merci de remplir tous les champs obligatoires.</p>
+
+          <button onclick="envoyerFormulaire()" class="btn btn-cream" style="width:100%;font-size:0.82rem;padding:1.1rem 2rem;margin-top:0.5rem;justify-content:center;">
+            Envoyer ma demande →
+          </button>
+          <p style="font-size:0.72rem;opacity:0.45;text-align:center;margin-top:1rem;">Votre demande sera traitée sous 48h. Un email de confirmation avec le lien de paiement de l'acompte (35%) vous sera envoyé.</p>
+        </div>
+
+        <!-- Confirmation -->
+        <div id="reservConfirm" style="display:none;margin-top:2rem;text-align:center;">
+          <p style="font-size:1.2rem;color:var(--cream);margin-bottom:0.5rem;">✓ Demande envoyée !</p>
+          <p style="font-size:0.85rem;color:rgba(215,239,255,0.5);">Nous vous recontacterons dans les 48h à l'adresse indiquée.</p>
+        </div>
+
+        <p class="reserver-note" style="margin-top:2rem;">Questions ? <a href="mailto:agathe.trouette@gmail.com" style="color:inherit;">agathe.trouette@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo"><img src="images/img_25.png" alt="Parallel"></div>
+    <span class="footer-tag">Parallel · Porquerolles · Septembre 2026</span>
+    <a href="mailto:agathe.trouette@gmail.com" class="footer-email">agathe.trouette@gmail.com</a>
+  </footer>
+
+  <script>
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.06 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+
+  
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('open');
+      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+    }
+    function updateChambreOptions() {
+      const chambre = document.getElementById('f-chambre').value;
+      document.getElementById('lit-option').style.display = chambre === 'partagee' ? 'block' : 'none';
+    }
+    async function envoyerFormulaire() {
+      const prenom = document.getElementById('f-prenom').value.trim();
+      const nom = document.getElementById('f-nom').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const sorties = document.getElementById('f-sorties').value;
+      const trail = document.getElementById('f-trail').value;
+      const chambre = document.getElementById('f-chambre').value;
+      const lit = document.getElementById('f-lit') ? document.getElementById('f-lit').value : 'N/A';
+      const questions = document.getElementById('f-questions').value.trim();
+      const erreur = document.getElementById('form-error');
+      const btn = document.querySelector('#reservForm button[onclick]');
+
+      if (!prenom || !nom || !email || !sorties || !trail || !chambre) {
+        erreur.style.display = 'block';
+        return;
+      }
+      erreur.style.display = 'none';
+      btn.textContent = 'Envoi en cours…';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('https://formspree.io/f/mojznqyv', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            prénom: prenom,
+            nom: nom,
+            email: email,
+            sorties_par_semaine: sorties,
+            expérience_trail: trail,
+            chambre: chambre,
+            préférence_lit: lit,
+            questions: questions || 'Aucune'
+          })
+        });
+        if (res.ok) {
+          document.getElementById('reservForm').style.display = 'none';
+          document.getElementById('reservConfirm').style.display = 'block';
+        } else {
+          btn.textContent = 'Envoyer ma demande →';
+          btn.disabled = false;
+          erreur.textContent = 'Une erreur est survenue. Réessayez ou écrivez à agathe.trouette@gmail.com';
+          erreur.style.display = 'block';
+        }
+      } catch(e) {
+        btn.textContent = 'Envoyer ma demande →';
+        btn.disabled = false;
+        erreur.textContent = 'Problème de connexion. Réessayez ou écrivez à agathe.trouette@gmail.com';
+        erreur.style.display = 'block';
+      }
+    }
+  </script>
+
+
+  
+</body>
+</html>
