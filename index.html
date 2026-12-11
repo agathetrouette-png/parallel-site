@@ -38,6 +38,11 @@
     /* HERO */
     .hero{position:relative;height:100vh;min-height:560px;overflow:hidden;color:#fff;display:grid;place-items:center;text-align:center}
     .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+    .hero-bg{display:none}
+    @media (min-aspect-ratio:4/5){
+      .hero-bg{display:block;position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(0.75)}
+      .hero-img{object-fit:contain;object-position:center}
+    }
     .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,10,0.35) 0%,rgba(10,12,10,0.15) 45%,rgba(10,12,10,0.55) 100%)}
     .hero-in{position:relative;z-index:1;padding:0 1.5rem;max-width:900px}
     .hero-sub{font-size:1rem;line-height:1.7;margin:1.6rem auto 2.4rem;max-width:40ch;color:rgba(255,255,255,0.88)}
@@ -124,6 +129,7 @@
 <main>
   <div id="accueil">
     <section class="hero">
+      <img class="hero-bg" src="images/sortie-foret.jpg" alt="" aria-hidden="true">
       <img class="hero-img" src="images/sortie-foret.jpg" alt="Coureuses en t-shirts Parallel sur un sentier en forêt, rive droite de Bordeaux">
       <div class="hero-in">
         <h1>Communauté <em>trail running</em> Bordeaux</h1>
