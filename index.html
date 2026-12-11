@@ -73,8 +73,8 @@
     /* SÉJOURS */
     .sejours{background:#e6ded1}
     .sejours h2{margin-bottom:0}
-    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3rem;margin-top:4rem}
-    .card-img{display:block;aspect-ratio:1/1.04;overflow:hidden;background:#c9cdbf}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,3vw,3rem);margin-top:4rem}
+    .card-img{display:block;aspect-ratio:1/1;overflow:hidden;background:#c9cdbf}
     .card-img img,.card-img svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.8s ease}
     a.card-img:hover img{transform:scale(1.03)}
     .card h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(1.8rem,2.6vw,2.4rem);line-height:1.05;margin:2rem 0 1.2rem}
@@ -86,11 +86,12 @@
     footer{padding:3rem 4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:0.8rem;color:var(--muted)}
     footer .eyebrow{margin:0}
 
-    @media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:480px){.cards{grid-template-columns:minmax(0,1fr)}}
     @media(max-width:900px){
       nav{padding:1rem 1.5rem}.nav-logo img{height:42px}
       .wrap{padding:4.5rem 1.5rem}
-      .invite,.loops-in,.cards{grid-template-columns:minmax(0,1fr)}
+      .invite,.loops-in{grid-template-columns:minmax(0,1fr)}
       .invite{gap:3rem}
       .loops-photo{min-height:340px}
       .loops-txt{padding:4rem 1.5rem}
