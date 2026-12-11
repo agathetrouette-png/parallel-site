@@ -3,129 +3,130 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Parallel — Trail rive droite à Bordeaux</title>
+  <title>Parallel · Trail rive droite à Bordeaux</title>
   <meta name="description" content="Parallel : sorties trail gratuites rive droite à Bordeaux, 5 boucles GPX à télécharger, et des séjours trail en montagne.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root{
-      --cassis:#351E28; --orange:#FF5C34; --muted:#7a6070; --soft:#f4f1ee;
-      --white:#FAF6EE; --pink:#FF9CCB; --sage:#AEB8A0;
+      --ink:#1d1b18; --muted:#6f6a62; --soft:#f3f1ec; --night:#1c2420; --paper:#f4f1ea; --accent:#b8693f;
     }
     *{margin:0;padding:0;box-sizing:border-box;min-width:0}
     html{scroll-behavior:smooth}
-    body{background:#fff;color:var(--cassis);font-family:'Geist',sans-serif;font-weight:300;overflow-x:hidden}
+    body{background:#fff;color:var(--ink);font-family:'Inter',sans-serif;font-weight:300;overflow-x:hidden}
     a{color:inherit}
-    :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     [hidden]{display:none!important}
 
-    nav{position:sticky;top:0;z-index:100;padding:1rem 4rem;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px)}
-    .nav-logo img{height:64px;width:auto;display:block}
-    .nav-link{font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--cassis);text-decoration:none;padding:0.8rem 0}
-    .nav-link:hover,.nav-link.on{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:8px}
+    nav{position:absolute;top:0;left:0;right:0;z-index:100;padding:1.4rem 4rem;display:flex;justify-content:space-between;align-items:center;color:#fff}
+    nav.solid{position:sticky;background:#fff;color:var(--ink)}
+    .nav-logo img{height:56px;width:auto;display:block}
+    nav:not(.solid) .nav-logo img{filter:brightness(0) invert(1)}
+    .nav-link{font-size:0.68rem;font-weight:500;letter-spacing:0.32em;text-transform:uppercase;text-decoration:none;padding:0.8rem 0}
+    .nav-link:hover,.nav-link.on{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
 
-    .wrap{max-width:1180px;margin:0 auto;padding:4rem 4rem 6rem}
-    h1,h2{font-family:'Montserrat',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-0.01em;line-height:0.98}
-    h1{font-size:clamp(2.4rem,6.5vw,5.6rem);max-width:13ch}
-    h2{font-size:clamp(1.8rem,3.6vw,3rem);margin-bottom:1rem}
-    .intro{font-size:1.1rem;line-height:1.75;color:var(--muted);max-width:52ch}
+    .eyebrow{display:block;font-size:0.66rem;font-weight:500;letter-spacing:0.42em;text-transform:uppercase;margin-bottom:1.4rem}
+    h1,h2{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:-0.01em;line-height:1.02}
+    h1 em,h2 em{font-style:italic}
+    h1{font-size:clamp(2.8rem,7vw,6rem)}
+    h2{font-size:clamp(2.2rem,4.4vw,3.6rem);margin-bottom:1.2rem}
+    .wrap{max-width:1180px;margin:0 auto;padding:7rem 4rem}
+    .center{text-align:center}
+    .intro{font-size:1.02rem;line-height:1.8;color:var(--muted);max-width:46ch;margin:0 auto}
 
     /* HERO */
-    .hero{position:relative;height:calc(100vh - 96px);min-height:520px;overflow:hidden;color:#fff}
+    .hero{position:relative;height:100vh;min-height:560px;overflow:hidden;color:#fff;display:grid;place-items:center;text-align:center}
     .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
-    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.28) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,0) 65%,rgba(0,0,0,0.35) 100%)}
-    .hero h1{position:absolute;z-index:1;top:3rem;left:4rem;right:4rem;color:#fff}
-    .hero-foot{position:absolute;z-index:1;right:4rem;bottom:3rem;left:4rem;display:flex;justify-content:flex-end;align-items:flex-end;gap:2rem;flex-wrap:wrap;text-align:right}
-    .hero-foot p{font-size:1.05rem;font-weight:400;line-height:1.6;max-width:34ch}
-    .hero-btn{font-size:0.78rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;background:#fff;color:var(--cassis);padding:1rem 1.6rem;white-space:nowrap}
-    .hero-btn:hover{background:var(--orange);color:#fff}
-    .intro{margin-bottom:0}
+    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,10,0.35) 0%,rgba(10,12,10,0.15) 45%,rgba(10,12,10,0.55) 100%)}
+    .hero-in{position:relative;z-index:1;padding:0 1.5rem;max-width:900px}
+    .hero-sub{font-size:1rem;line-height:1.7;margin:1.6rem auto 2.4rem;max-width:40ch;color:rgba(255,255,255,0.88)}
+    .btn{display:inline-block;font-size:0.68rem;font-weight:500;letter-spacing:0.32em;text-transform:uppercase;text-decoration:none;background:#fff;color:var(--ink);padding:1.1rem 2rem}
+    .btn:hover{background:var(--paper)}
 
-    /* INVITATION */
-    .invite{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5rem;align-items:start;margin-top:3.5rem}
+    /* REJOINDRE */
+    .invite{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6rem;align-items:start;margin-top:4.5rem;text-align:left}
     .agenda{list-style:none}
-    .agenda li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;padding:0.7rem 0;font-size:1.05rem}
-    .agenda b{font-weight:700;white-space:nowrap}
+    .agenda li{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1rem;padding:0.85rem 0;font-size:1rem}
+    .agenda .d{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;white-space:nowrap;line-height:1.1}
     .agenda .tbd{color:var(--muted)}
-    .agenda li.next{background:var(--pink);margin:0 -1rem 0.4rem;padding:0.9rem 1rem}
-    form{display:grid;gap:1rem;align-content:start}
-    label{display:grid;gap:0.4rem;font-size:0.7rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase}
-    input,select{font-family:inherit;font-size:16px;font-weight:400;letter-spacing:0;text-transform:none;padding:0.85rem 1rem;min-height:48px;border:0;border-radius:0;background:var(--soft);color:var(--cassis);width:100%}
-    .check{display:flex;align-items:center;gap:0.7rem;font-size:0.95rem;font-weight:400;letter-spacing:0;text-transform:none}
-    .check input{width:20px;height:20px;min-height:20px;accent-color:var(--orange)}
-    form button{font-family:inherit;font-size:0.8rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;background:var(--orange);color:#fff;border:0;padding:1.2rem;min-height:52px;cursor:pointer;margin-top:0.4rem}
-    form button:hover{background:var(--cassis)}
+    .agenda li.next .w::after{content:"prochaine sortie";display:block;font-size:0.62rem;letter-spacing:0.32em;text-transform:uppercase;color:var(--accent);margin-top:0.3rem}
+    form{display:grid;gap:1.1rem;align-content:start}
+    label{display:grid;gap:0.45rem;font-size:0.64rem;font-weight:500;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted)}
+    input,select{font-family:inherit;font-size:16px;font-weight:400;letter-spacing:0;text-transform:none;padding:0.85rem 1rem;min-height:48px;border:0;border-radius:0;background:var(--soft);color:var(--ink);width:100%}
+    .check{display:flex;align-items:center;gap:0.7rem;font-size:0.95rem;font-weight:300;letter-spacing:0;text-transform:none;color:var(--ink)}
+    .check input{width:18px;height:18px;min-height:18px;accent-color:var(--ink)}
+    form button{font-family:inherit;font-size:0.68rem;font-weight:500;letter-spacing:0.32em;text-transform:uppercase;background:var(--ink);color:#fff;border:0;padding:1.2rem;min-height:52px;cursor:pointer;margin-top:0.4rem}
+    form button:hover{background:var(--accent)}
     .hp{position:absolute;left:-9999px}
 
     /* BOUCLES */
-    .loops{background:var(--cassis);color:var(--white)}
-    .loops-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch}
-    .loops-photo{position:relative;min-height:520px;background:#2a1820}.loops-photo svg{position:absolute;inset:0;width:100%;height:100%}
-    .loops-txt{padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center}
-    .loops-txt h2{color:var(--white)}
-    .loops-txt p{font-size:1rem;line-height:1.75;color:rgba(250,246,238,0.72);margin-bottom:2rem;max-width:44ch}
-    .gpx{list-style:none;display:grid;gap:0.2rem}
-    .gpx li{display:flex;justify-content:space-between;gap:1rem;padding:0.55rem 0;font-size:0.92rem}
-    .gpx span{color:rgba(250,246,238,0.55)}
+    .loops{background:var(--night);color:var(--paper)}
+    .loops-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}
+    .loops-photo{position:relative;min-height:600px;background:#141a17}
+    .loops-photo svg{position:absolute;inset:0;width:100%;height:100%}
+    .loops-txt{padding:6rem 4rem;display:flex;flex-direction:column;justify-content:center}
+    .loops-txt p{font-size:1rem;line-height:1.8;color:rgba(244,241,234,0.7);margin-bottom:2.4rem;max-width:40ch}
+    .gpx{list-style:none}
+    .gpx li{display:flex;justify-content:space-between;gap:1rem;padding:0.6rem 0;font-size:0.9rem}
+    .gpx span{font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(244,241,234,0.45)}
 
     /* SÉJOURS */
-    .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:2.5rem}
-    .tile{position:relative;display:block;height:clamp(320px,42vw,520px);overflow:hidden;text-decoration:none;background:var(--cassis)}
-    .tile img{width:100%;height:100%;object-fit:cover;filter:brightness(0.7) saturate(0.88);transition:transform 0.6s ease}
+    .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:4rem}
+    .tile{position:relative;display:grid;place-items:center;text-align:center;height:clamp(380px,48vw,620px);overflow:hidden;text-decoration:none;color:#fff;background:var(--night)}
+    .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.62) saturate(0.85);transition:transform 0.8s ease}
     a.tile:hover img{transform:scale(1.03)}
-    .tile-txt{position:absolute;left:0;right:0;bottom:0;padding:2.2rem;color:var(--white);background:linear-gradient(180deg,rgba(28,21,18,0) 0%,rgba(28,21,18,0.6) 100%)}
-    .tile-txt h2{color:var(--white);margin-bottom:0.5rem;font-size:clamp(1.6rem,3vw,2.6rem)}
-    .tile-txt span{font-size:0.7rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase}
-    .tile.soon .tile-txt{background:none}
-    .badge{position:absolute;top:1.6rem;right:1.6rem;background:var(--pink);color:var(--cassis);font-size:0.78rem;font-weight:800;padding:0.5rem 0.9rem;border-radius:999px;transform:rotate(-6deg)}
+    .tile-txt{position:relative;z-index:1;padding:2rem}
+    .tile-txt h2{margin-bottom:1rem}
+    .tile-txt span{font-size:0.62rem;font-weight:500;letter-spacing:0.36em;text-transform:uppercase}
     .ridge{position:absolute;inset:0;width:100%;height:100%}
 
-    footer{padding:2.5rem 4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:0.85rem;color:var(--muted)}
+    footer{padding:3rem 4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:0.8rem;color:var(--muted)}
+    footer .eyebrow{margin:0}
 
     @media(max-width:900px){
-      nav{padding:0.8rem 1.5rem}.nav-logo img{height:44px}
-      .wrap{padding:2.5rem 1.5rem 4rem}
+      nav{padding:1rem 1.5rem}.nav-logo img{height:42px}
+      .wrap{padding:4.5rem 1.5rem}
       .invite,.loops-in,.tiles{grid-template-columns:minmax(0,1fr)}
       .invite{gap:3rem}
       .loops-photo{min-height:340px}
-      .loops-txt{padding:3rem 1.5rem}
+      .loops-txt{padding:4rem 1.5rem}
       footer{padding:2rem 1.5rem}
-      .hero h1{top:2rem;left:1.5rem;right:1.5rem}
-      .hero-foot{left:1.5rem;right:1.5rem;bottom:2rem}
     }
     @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
 
-<nav>
+<nav id="nav">
   <a href="#" class="nav-logo" id="home-link"><img src="images/img_00.png" alt="Parallel, accueil"></a>
   <a href="#sejours" class="nav-link" id="sejours-link">Séjours</a>
 </nav>
 
 <main>
-  <!-- ACCUEIL : INVITATION À UNE SORTIE -->
   <div id="accueil">
     <section class="hero">
       <img class="hero-img" src="images/sentier-rive-droite.jpg" alt="Sentier en lisière de forêt, rive droite de Bordeaux">
-      <h1>Comment ça, Bordeaux c'est plat&nbsp;?!</h1>
-      <div class="hero-foot">
-        <p>Trail rive droite · Gratuit · Prochaine sortie samedi 12/12, Langoiran, 10h</p>
-        <a href="#rejoindre" class="hero-btn">Je viens courir</a>
+      <div class="hero-in">
+        <span class="eyebrow">Parallel · Bordeaux rive droite</span>
+        <h1>Comment ça, Bordeaux <em>c'est plat</em>&nbsp;?</h1>
+        <p class="hero-sub">Trail du week-end, gratuit, à ton rythme. Prochaine sortie samedi 12 décembre à Langoiran.</p>
+        <a href="#rejoindre" class="btn">Je viens courir</a>
       </div>
     </section>
 
-    <section class="wrap" id="rejoindre">
-      <h2>Rejoins une sortie</h2>
-      <p class="intro">Du trail du bon côté de la rive, à ton rythme. On finit parfois autour d'un café.</p>
+    <section class="wrap center" id="rejoindre">
+      <span class="eyebrow">Agenda · décembre, janvier</span>
+      <h2>Rejoins <em>une sortie</em></h2>
+      <p class="intro">Du trail du bon côté de la rive. On part ensemble, on finit parfois autour d'un café.</p>
+
       <div class="invite">
         <ul class="agenda">
-          <li class="next"><b>Sam. 12/12</b><span>Langoiran · 10h</span></li>
-          <li><b>Sam. 02/01</b><span class="tbd">Lieu à venir</span></li>
-          <li><b>Dim. 10/01</b><span class="tbd">Lieu à venir</span></li>
-          <li><b>Sam. 16/01</b><span class="tbd">Lieu à venir</span></li>
-          <li><b>Dim. 24/01</b><span class="tbd">Lieu à venir</span></li>
-          <li><b>Sam. 30/01</b><span class="tbd">Lieu à venir</span></li>
+          <li class="next"><span class="d">Sam. 12/12</span><span class="w">Langoiran · 10h</span></li>
+          <li><span class="d">Sam. 02/01</span><span class="tbd">Lieu à venir</span></li>
+          <li><span class="d">Dim. 10/01</span><span class="tbd">Lieu à venir</span></li>
+          <li><span class="d">Sam. 16/01</span><span class="tbd">Lieu à venir</span></li>
+          <li><span class="d">Dim. 24/01</span><span class="tbd">Lieu à venir</span></li>
+          <li><span class="d">Sam. 30/01</span><span class="tbd">Lieu à venir</span></li>
         </ul>
 
         <form name="inscription-sortie" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci.html">
@@ -145,58 +146,60 @@
           <label>E-mail ou téléphone <input name="contact" required></label>
           <label class="check"><input type="checkbox" name="covoit" value="oui"> J'ai besoin d'un covoit depuis Bordeaux</label>
           <label class="check"><input type="checkbox" name="agenda" value="oui" checked> Je reçois l'agenda chaque mois</label>
-          <button type="submit">Je viens courir →</button>
+          <button type="submit">Je viens courir</button>
         </form>
       </div>
     </section>
 
-    <!-- 5 BOUCLES -->
     <section class="loops">
       <div class="loops-in">
         <div class="loops-photo" aria-hidden="true">
-          <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#AEB8A0" stroke-width="1.4" opacity="0.6"><path d="M-20 90 C80 40 160 140 250 90 S380 40 420 80"/><path d="M-20 140 C80 90 170 190 260 140 S380 90 420 130"/><path d="M-20 190 C90 140 180 240 270 190 S380 140 420 180"/><path d="M-20 240 C90 190 190 290 280 240 S390 190 420 230"/><path d="M-20 290 C100 240 200 340 290 290 S390 240 420 280"/><path d="M-20 340 C100 290 210 390 300 340 S400 290 420 330"/></g><path d="M70 300 C120 220 200 260 230 180 S320 150 330 90" fill="none" stroke="#FF9CCB" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/><circle cx="70" cy="300" r="7" fill="#FF9CCB"/></svg>
+          <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#8f9a87" stroke-width="1.2" opacity="0.5"><path d="M-20 90 C80 40 160 140 250 90 S380 40 420 80"/><path d="M-20 140 C80 90 170 190 260 140 S380 90 420 130"/><path d="M-20 190 C90 140 180 240 270 190 S380 140 420 180"/><path d="M-20 240 C90 190 190 290 280 240 S390 190 420 230"/><path d="M-20 290 C100 240 200 340 290 290 S390 240 420 280"/><path d="M-20 340 C100 290 210 390 300 340 S400 290 420 330"/></g><path d="M70 300 C120 220 200 260 230 180 S320 150 330 90" fill="none" stroke="#f4f1ea" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 9"/><circle cx="70" cy="300" r="5" fill="#f4f1ea"/></svg>
         </div>
         <div class="loops-txt">
-          <h2>5 boucles trail rive droite</h2>
-          <p>Pour tester tes nouvelles shoes, seul ou entre amis. Les traces à charger dans ta montre.</p>
+          <span class="eyebrow">Traces GPX</span>
+          <h2>Cinq boucles <em>rive droite</em></h2>
+          <p>Pour tester tes nouvelles chaussures, seul ou entre amis. Les traces à charger dans ta montre.</p>
           <ul class="gpx">
-            <li>Boucle 1 <span>GPX bientôt</span></li>
-            <li>Boucle 2 <span>GPX bientôt</span></li>
-            <li>Boucle 3 <span>GPX bientôt</span></li>
-            <li>Boucle 4 <span>GPX bientôt</span></li>
-            <li>Boucle 5 <span>GPX bientôt</span></li>
+            <li>Boucle 1 <span>Bientôt</span></li>
+            <li>Boucle 2 <span>Bientôt</span></li>
+            <li>Boucle 3 <span>Bientôt</span></li>
+            <li>Boucle 4 <span>Bientôt</span></li>
+            <li>Boucle 5 <span>Bientôt</span></li>
           </ul>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- SÉJOURS -->
-  <section class="wrap" id="sejours" hidden>
-    <h1>Séjours</h1>
+  <section class="wrap center" id="sejours" hidden>
+    <span class="eyebrow">Parallel · Séjours</span>
+    <h2>Partir <em>courir ailleurs</em></h2>
     <div class="tiles">
       <a class="tile" href="porquerolles.html">
         <img src="images/img_01.jpg" alt="L'archipel des îles d'Or">
         <div class="tile-txt">
-          <h2>Séjour Porquerolles</h2>
-          <span>Voir le séjour →</span>
+          <h2>Porquerolles</h2>
+          <span>Voir le séjour</span>
         </div>
       </a>
-      <div class="tile soon">
+      <div class="tile">
         <svg class="ridge" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="400" height="400" fill="#351E28"/>
-          <path d="M0 250 L90 150 L150 200 L230 95 L310 185 L360 150 L400 175 V400 H0Z" fill="#AEB8A0" opacity="0.35"/>
-          <path d="M0 300 C80 270 160 260 240 280 S350 310 400 295 V400 H0Z" fill="#AEB8A0" opacity="0.55"/>
+          <rect width="400" height="400" fill="#1c2420"/>
+          <path d="M0 250 L90 150 L150 200 L230 95 L310 185 L360 150 L400 175 V400 H0Z" fill="#8f9a87" opacity="0.28"/>
+          <path d="M0 300 C80 270 160 260 240 280 S350 310 400 295 V400 H0Z" fill="#8f9a87" opacity="0.45"/>
         </svg>
-        <span class="badge">Bientôt</span>
-        <div class="tile-txt"><h2>Séjour Béarn</h2></div>
+        <div class="tile-txt">
+          <h2>Béarn</h2>
+          <span>Bientôt</span>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <span>Parallel</span>
+  <span class="eyebrow">Parallel</span>
   <span>agathe.trouette@gmail.com · <a href="https://www.instagram.com/parallel_ways/">@parallel_ways</a></span>
 </footer>
 
@@ -205,12 +208,14 @@
   const home=document.getElementById('accueil');
   const sej=document.getElementById('sejours');
   const link=document.getElementById('sejours-link');
+  const nav=document.getElementById('nav');
   let current=null;
   const route=()=>{
     const s=location.hash==='#sejours';
     const view=s?'sejours':'accueil';
     home.hidden=s; sej.hidden=!s;
     link.classList.toggle('on',s);
+    nav.classList.toggle('solid',s);
     if(current!==null&&current!==view) window.scrollTo(0,0);
     current=view;
   };
