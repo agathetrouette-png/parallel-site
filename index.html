@@ -6,7 +6,7 @@
   <title>Parallel — Trail rive droite à Bordeaux</title>
   <meta name="description" content="Parallel : sorties trail gratuites rive droite à Bordeaux, 5 boucles GPX à télécharger, et des séjours trail en montagne.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Montserrat:wght@800&display=swap" rel="stylesheet">
   <style>
     :root{
       --cassis:#351E28; --orange:#FF5C34; --muted:#7a6070; --soft:#f4f1ee;
@@ -25,10 +25,21 @@
     .nav-link:hover,.nav-link.on{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:8px}
 
     .wrap{max-width:1180px;margin:0 auto;padding:4rem 4rem 6rem}
-    h1,h2{font-weight:800;letter-spacing:-0.03em;line-height:1.02}
-    h1{font-size:clamp(2.6rem,6vw,5rem);margin-bottom:1.2rem;max-width:14ch}
-    h2{font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:1rem}
+    h1,h2{font-family:'Montserrat',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-0.01em;line-height:0.98}
+    h1{font-size:clamp(2.4rem,6.5vw,5.6rem);max-width:13ch}
+    h2{font-size:clamp(1.8rem,3.6vw,3rem);margin-bottom:1rem}
     .intro{font-size:1.1rem;line-height:1.75;color:var(--muted);max-width:52ch}
+
+    /* HERO */
+    .hero{position:relative;height:calc(100vh - 96px);min-height:520px;overflow:hidden;color:#fff}
+    .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.28) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,0) 65%,rgba(0,0,0,0.35) 100%)}
+    .hero h1{position:absolute;z-index:1;top:3rem;left:4rem;right:4rem;color:#fff}
+    .hero-foot{position:absolute;z-index:1;right:4rem;bottom:3rem;left:4rem;display:flex;justify-content:flex-end;align-items:flex-end;gap:2rem;flex-wrap:wrap;text-align:right}
+    .hero-foot p{font-size:1.05rem;font-weight:400;line-height:1.6;max-width:34ch}
+    .hero-btn{font-size:0.78rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;background:#fff;color:var(--cassis);padding:1rem 1.6rem;white-space:nowrap}
+    .hero-btn:hover{background:var(--orange);color:#fff}
+    .intro{margin-bottom:0}
 
     /* INVITATION */
     .invite{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5rem;align-items:start;margin-top:3.5rem}
@@ -49,7 +60,7 @@
     /* BOUCLES */
     .loops{background:var(--cassis);color:var(--white)}
     .loops-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch}
-    .loops-photo{min-height:520px;background:url('images/sentier-rive-droite.jpg') center 65%/cover no-repeat}
+    .loops-photo{position:relative;min-height:520px;background:#2a1820}.loops-photo svg{position:absolute;inset:0;width:100%;height:100%}
     .loops-txt{padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center}
     .loops-txt h2{color:var(--white)}
     .loops-txt p{font-size:1rem;line-height:1.75;color:rgba(250,246,238,0.72);margin-bottom:2rem;max-width:44ch}
@@ -63,7 +74,7 @@
     .tile img{width:100%;height:100%;object-fit:cover;filter:brightness(0.7) saturate(0.88);transition:transform 0.6s ease}
     a.tile:hover img{transform:scale(1.03)}
     .tile-txt{position:absolute;left:0;right:0;bottom:0;padding:2.2rem;color:var(--white);background:linear-gradient(180deg,rgba(28,21,18,0) 0%,rgba(28,21,18,0.6) 100%)}
-    .tile-txt h2{color:var(--white);margin-bottom:0.5rem}
+    .tile-txt h2{color:var(--white);margin-bottom:0.5rem;font-size:clamp(1.6rem,3vw,2.6rem)}
     .tile-txt span{font-size:0.7rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase}
     .tile.soon .tile-txt{background:none}
     .badge{position:absolute;top:1.6rem;right:1.6rem;background:var(--pink);color:var(--cassis);font-size:0.78rem;font-weight:800;padding:0.5rem 0.9rem;border-radius:999px;transform:rotate(-6deg)}
@@ -79,6 +90,8 @@
       .loops-photo{min-height:340px}
       .loops-txt{padding:3rem 1.5rem}
       footer{padding:2rem 1.5rem}
+      .hero h1{top:2rem;left:1.5rem;right:1.5rem}
+      .hero-foot{left:1.5rem;right:1.5rem;bottom:2rem}
     }
     @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
   </style>
@@ -93,10 +106,18 @@
 <main>
   <!-- ACCUEIL : INVITATION À UNE SORTIE -->
   <div id="accueil">
-    <section class="wrap">
+    <section class="hero">
+      <img class="hero-img" src="images/sentier-rive-droite.jpg" alt="Sentier en lisière de forêt, rive droite de Bordeaux">
       <h1>Comment ça, Bordeaux c'est plat&nbsp;?!</h1>
-      <p class="intro">Viens faire un petit trail du bon côté de la rive. C'est gratuit, à ton rythme, et on finit parfois autour d'un café.</p>
+      <div class="hero-foot">
+        <p>Trail rive droite · Gratuit · Prochaine sortie samedi 12/12, Langoiran, 10h</p>
+        <a href="#rejoindre" class="hero-btn">Je viens courir</a>
+      </div>
+    </section>
 
+    <section class="wrap" id="rejoindre">
+      <h2>Rejoins une sortie</h2>
+      <p class="intro">Du trail du bon côté de la rive, à ton rythme. On finit parfois autour d'un café.</p>
       <div class="invite">
         <ul class="agenda">
           <li class="next"><b>Sam. 12/12</b><span>Langoiran · 10h</span></li>
@@ -132,7 +153,9 @@
     <!-- 5 BOUCLES -->
     <section class="loops">
       <div class="loops-in">
-        <div class="loops-photo" role="img" aria-label="Sentier en lisière de forêt, rive droite"></div>
+        <div class="loops-photo" aria-hidden="true">
+          <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#AEB8A0" stroke-width="1.4" opacity="0.6"><path d="M-20 90 C80 40 160 140 250 90 S380 40 420 80"/><path d="M-20 140 C80 90 170 190 260 140 S380 90 420 130"/><path d="M-20 190 C90 140 180 240 270 190 S380 140 420 180"/><path d="M-20 240 C90 190 190 290 280 240 S390 190 420 230"/><path d="M-20 290 C100 240 200 340 290 290 S390 240 420 280"/><path d="M-20 340 C100 290 210 390 300 340 S400 290 420 330"/></g><path d="M70 300 C120 220 200 260 230 180 S320 150 330 90" fill="none" stroke="#FF9CCB" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/><circle cx="70" cy="300" r="7" fill="#FF9CCB"/></svg>
+        </div>
         <div class="loops-txt">
           <h2>5 boucles trail rive droite</h2>
           <p>Pour tester tes nouvelles shoes, seul ou entre amis. Les traces à charger dans ta montre.</p>
@@ -182,11 +205,14 @@
   const home=document.getElementById('accueil');
   const sej=document.getElementById('sejours');
   const link=document.getElementById('sejours-link');
+  let current=null;
   const route=()=>{
     const s=location.hash==='#sejours';
+    const view=s?'sejours':'accueil';
     home.hidden=s; sej.hidden=!s;
     link.classList.toggle('on',s);
-    window.scrollTo(0,0);
+    if(current!==null&&current!==view) window.scrollTo(0,0);
+    current=view;
   };
   document.getElementById('home-link').addEventListener('click',e=>{
     e.preventDefault();
