@@ -14,15 +14,17 @@
     }
     *{margin:0;padding:0;box-sizing:border-box;min-width:0}
     html{scroll-behavior:smooth}
-    body{background:var(--cream);color:var(--cassis);font-family:'Geist',sans-serif;font-weight:300;overflow-x:hidden}
+    body{background:#fff;color:var(--cassis);font-family:'Geist',sans-serif;font-weight:300;overflow-x:hidden}
     a{color:inherit}
     :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 
-    nav{position:sticky;top:0;z-index:100;padding:1rem 4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:rgba(250,246,238,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    nav{position:sticky;top:0;z-index:100;padding:1rem 4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px)}
     .nav-logo img{height:64px;width:auto;display:block}
     .tabs{display:flex;gap:0.6rem;flex-wrap:wrap}
-    .tab{font-family:inherit;font-size:0.7rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:0.75rem 1.3rem;min-height:44px;border:1px solid var(--cassis);background:transparent;color:var(--cassis);cursor:pointer}
-    .tab[aria-selected="true"]{background:var(--cassis);color:var(--cream)}
+    .tab{font-family:inherit;font-size:0.7rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:0.75rem 0.4rem;min-height:44px;border:0;background:none;color:var(--muted);cursor:pointer}
+    .tab:hover{color:var(--cassis)}
+    .tab[aria-selected="true"]{color:var(--cassis);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:8px}
+    .tabs{gap:1.6rem}
 
     .wrap{max-width:1180px;margin:0 auto;padding:5rem 4rem}
     .label{font-size:0.62rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:1.2rem}
@@ -46,26 +48,26 @@
 
     /* RUN */
     .chips{display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:3.5rem}
-    .chip{font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;background:var(--white);border:1px solid var(--line);padding:0.55rem 0.9rem}
-    .chip.free{background:var(--pink);border-color:var(--pink)}
+    .chip{font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;background:#f4f1ee;padding:0.55rem 0.9rem;border-radius:999px}
+    .chip.free{background:var(--pink)}
     .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4rem;align-items:start;margin-bottom:5rem}
-    .agenda{list-style:none;border-top:1px solid var(--cassis)}
-    .agenda li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);font-size:0.98rem}
+    .agenda{list-style:none}
+    .agenda li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;padding:0.8rem 0;font-size:0.98rem}
     .agenda b{font-weight:700;white-space:nowrap}
     .agenda .tbd{color:var(--muted)}
     .loops{display:grid;gap:10px}
-    .loop{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;gap:1rem;align-items:center;background:var(--white);padding:1rem;border:1px solid var(--line)}
+    .loop{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;gap:1rem;align-items:center;background:#f7f5f3;padding:1rem}
     .loop .n{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--cassis);color:var(--cream);display:grid;place-items:center;font-weight:700}
     .loop small{display:block;color:var(--muted);font-size:0.82rem}
-    .loop .gpx{font-size:0.65rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:0.6rem 0.8rem;white-space:nowrap}
+    .loop .gpx{font-size:0.65rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);padding:0.6rem 0;white-space:nowrap}
     .note{font-size:0.82rem;color:var(--muted);font-style:italic;margin-top:0.8rem}
 
-    .forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-    form{background:var(--cassis);color:var(--cream);padding:2.4rem;display:grid;gap:1rem;align-content:start}
-    form h2{color:var(--cream);font-size:1.5rem;margin-bottom:0}
-    form p.sub{font-size:0.92rem;line-height:1.7;color:rgba(215,239,255,0.7)}
+    .forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4rem}
+    form{background:#fff;color:var(--cassis);padding:0;display:grid;gap:1rem;align-content:start}
+    form h2{font-size:1.5rem;margin-bottom:0}
+    form p.sub{font-size:0.92rem;line-height:1.7;color:var(--muted)}
     label{display:grid;gap:0.4rem;font-size:0.68rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase}
-    input,select,textarea{font-family:inherit;font-size:16px;font-weight:400;letter-spacing:0;text-transform:none;padding:0.75rem 0.9rem;min-height:44px;border:1px solid rgba(215,239,255,0.35);background:rgba(250,246,238,0.06);color:var(--cream);width:100%}
+    input,select,textarea{font-family:inherit;font-size:16px;font-weight:400;letter-spacing:0;text-transform:none;padding:0.75rem 0.9rem;min-height:44px;border:0;border-radius:0;background:#f4f1ee;color:var(--cassis);width:100%}
     select option{color:var(--cassis)}
     textarea{min-height:90px;resize:vertical}
     fieldset{border:0;display:grid;gap:0.5rem}
@@ -76,7 +78,7 @@
     form button:hover{background:var(--wasabi);color:var(--cassis)}
     .hp{position:absolute;left:-9999px}
 
-    footer{background:var(--cassis);color:var(--cream);padding:2.5rem 4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:0.85rem}
+    footer{background:#fff;color:var(--muted);padding:2.5rem 4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:0.85rem}
     [hidden]{display:none!important}
 
     @media(max-width:900px){
@@ -94,42 +96,14 @@
 <nav>
   <a href="index.html" class="nav-logo"><img src="images/img_00.png" alt="Parallel"></a>
   <div class="tabs" role="tablist" aria-label="Rubriques">
-    <button class="tab" role="tab" id="tab-sejours" aria-controls="sejours" aria-selected="true">Séjours</button>
-    <button class="tab" role="tab" id="tab-run" aria-controls="run-bordeaux" aria-selected="false">Run hebdomadaire Bordeaux</button>
+    <button class="tab" role="tab" id="tab-run" aria-controls="run-bordeaux" aria-selected="true">Run hebdomadaire Bordeaux</button>
+    <button class="tab" role="tab" id="tab-sejours" aria-controls="sejours" aria-selected="false">Séjours</button>
   </div>
 </nav>
 
 <main>
-  <!-- ONGLET SÉJOURS -->
-  <section id="sejours" role="tabpanel" aria-labelledby="tab-sejours">
-    <div class="wrap">
-      <span class="label">Parallel · Séjours</span>
-      <h1>Séjours</h1>
-      <div class="tiles" style="margin-top:2.5rem">
-        <a class="tile" href="porquerolles.html">
-          <img src="images/img_01.jpg" alt="L'archipel des îles d'Or">
-          <div class="tile-txt">
-            <h2>Séjour Porquerolles</h2>
-            <span>Voir le séjour →</span>
-          </div>
-        </a>
-        <div class="tile soon">
-          <svg class="ridge" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="400" fill="#351E28"/>
-            <path d="M0 250 L90 150 L150 200 L230 95 L310 185 L360 150 L400 175 V400 H0Z" fill="#AEB8A0" opacity="0.35"/>
-            <path d="M0 300 C80 270 160 260 240 280 S350 310 400 295 V400 H0Z" fill="#AEB8A0" opacity="0.55"/>
-          </svg>
-          <span class="badge">Bientôt</span>
-          <div class="tile-txt">
-            <h2>Séjour Béarn</h2>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ONGLET RUN HEBDOMADAIRE -->
-  <section id="run-bordeaux" role="tabpanel" aria-labelledby="tab-run" hidden>
+  <section id="run-bordeaux" role="tabpanel" aria-labelledby="tab-run">
     <div class="wrap">
       <span class="label">Parallel · Bordeaux rive droite</span>
       <h1>Comment ça, Bordeaux c'est plat&nbsp;?!</h1>
@@ -216,6 +190,34 @@
       </div>
     </div>
   </section>
+  <!-- ONGLET SÉJOURS -->
+  <section id="sejours" role="tabpanel" aria-labelledby="tab-sejours" hidden>
+    <div class="wrap">
+      <span class="label">Parallel · Séjours</span>
+      <h1>Séjours</h1>
+      <div class="tiles" style="margin-top:2.5rem">
+        <a class="tile" href="porquerolles.html">
+          <img src="images/img_01.jpg" alt="L'archipel des îles d'Or">
+          <div class="tile-txt">
+            <h2>Séjour Porquerolles</h2>
+            <span>Voir le séjour →</span>
+          </div>
+        </a>
+        <div class="tile soon">
+          <svg class="ridge" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="400" fill="#351E28"/>
+            <path d="M0 250 L90 150 L150 200 L230 95 L310 185 L360 150 L400 175 V400 H0Z" fill="#AEB8A0" opacity="0.35"/>
+            <path d="M0 300 C80 270 160 260 240 280 S350 310 400 295 V400 H0Z" fill="#AEB8A0" opacity="0.55"/>
+          </svg>
+          <span class="badge">Bientôt</span>
+          <div class="tile-txt">
+            <h2>Séjour Béarn</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -236,7 +238,7 @@
     show(id);
     history.replaceState(null,'','#'+id);
   }));
-  const route=()=>show(location.hash==='#run-bordeaux'?'run-bordeaux':'sejours');
+  const route=()=>show(location.hash==='#sejours'?'sejours':'run-bordeaux');
   window.addEventListener('hashchange',route);
   route();
 }
