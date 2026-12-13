@@ -41,7 +41,7 @@
     .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
     .hero::after{content:"";position:absolute;inset:0 0 auto 0;height:160px;background:linear-gradient(180deg,rgba(10,12,10,0.45),rgba(10,12,10,0))}
     .title-block{background:var(--paper);padding:3rem 4rem 2rem}
-    .title-in{max-width:1052px;margin:0 auto;display:grid;gap:1.8rem}
+    .title-in{max-width:1052px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1.8rem 3rem}
     .title-block h1{font-size:clamp(2.6rem,6.2vw,6rem);line-height:0.98}
     .btn{display:inline-block;font-size:0.68rem;font-weight:500;letter-spacing:0.32em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:#fff;padding:1.1rem 2rem;text-align:center}
     .btn:hover{background:var(--accent)}
@@ -121,7 +121,7 @@
       .nav-links{gap:1.2rem}.nav-link{letter-spacing:0.2em;font-size:0.62rem}
       .wrap{padding:3rem 1.5rem}
       .invite,.loops-in{grid-template-columns:minmax(0,1fr)}
-      .title-block{padding:2.2rem 1.5rem 1.5rem}
+      .title-block{padding:2.2rem 1.5rem 1.5rem}.title-in{grid-template-columns:minmax(0,1fr)}
       .people-grid{grid-template-columns:minmax(0,1fr)}
       .recap{padding:3rem 1.5rem}.recap-in{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem 1.5rem}
       .invite{gap:3rem}
