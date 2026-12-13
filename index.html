@@ -50,7 +50,7 @@
     .btn.ghost:hover{background:var(--ink);color:#fff}
 
     /* REJOINDRE */
-    .invite{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6rem;align-items:start;margin-top:4.5rem;text-align:left}
+    .invite{max-width:480px;margin:4rem auto 0;text-align:left}
     .agenda{list-style:none}
     .agenda li{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1rem;padding:0.85rem 0;font-size:1rem}
     .agenda .d{font-family:'DM Sans',sans-serif;font-size:1.35rem;font-weight:500;letter-spacing:-0.02em;white-space:nowrap;line-height:1.1}
@@ -161,21 +161,12 @@
       <p class="intro">Rejoins-nous pour une sortie hebdomadaire le week-end, entre 10 et 15&nbsp;km et 300&nbsp;m de dénivelé. Ça se passe toujours rive droite, et le covoit est possible. Emmène ton toutou&nbsp;!</p>
 
       <div class="invite">
-        <ul class="agenda">
-          <li class="next"><span class="d">Sam. 12/12</span><span class="w">Langoiran · 10h</span></li>
-          <li><span class="d">Sam. 02/01</span><span class="tbd">Lieu à venir</span></li>
-          <li><span class="d">Dim. 10/01</span><span class="tbd">Lieu à venir</span></li>
-          <li><span class="d">Sam. 16/01</span><span class="tbd">Lieu à venir</span></li>
-          <li><span class="d">Dim. 24/01</span><span class="tbd">Lieu à venir</span></li>
-          <li><span class="d">Sam. 30/01</span><span class="tbd">Lieu à venir</span></li>
-        </ul>
 
         <form name="inscription-sortie" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci.html">
           <input type="hidden" name="form-name" value="inscription-sortie">
           <p class="hp"><label>Ne pas remplir <input name="bot-field"></label></p>
           <label>Ta sortie
             <select name="date" required>
-              <option>Sam. 12/12 · Langoiran</option>
               <option>Sam. 02/01</option>
               <option>Dim. 10/01</option>
               <option>Sam. 16/01</option>
