@@ -26,22 +26,22 @@
     .nav-link{font-size:0.68rem;font-weight:500;letter-spacing:0.32em;text-transform:uppercase;text-decoration:none;padding:0.8rem 0}
     .nav-link:hover,.nav-link.on{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
 
-    .eyebrow{display:block;font-size:0.66rem;font-weight:500;letter-spacing:0.42em;text-transform:uppercase;margin-bottom:1.4rem}
+    .eyebrow{display:block;font-size:0.66rem;font-weight:500;letter-spacing:0.42em;text-transform:uppercase;margin-bottom:1rem}
     h1,h2{font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:-0.035em;line-height:1}
     .title-block h1 em{white-space:nowrap}
     h1 em,h2 em{font-style:normal}
     h1{font-size:clamp(2.8rem,7vw,6rem)}
     h2{font-size:clamp(2.2rem,4.4vw,3.6rem);margin-bottom:1.2rem}
-    .wrap{max-width:1180px;margin:0 auto;padding:7rem 4rem}
+    .wrap{max-width:1180px;margin:0 auto;padding:4rem 4rem}
     .center{text-align:center}
     .intro{font-size:1.02rem;line-height:1.8;color:var(--muted);max-width:46ch;margin:0 auto}
 
     /* HERO */
-    .hero{position:relative;height:68vh;min-height:420px;overflow:hidden}
+    .hero{position:relative;height:56vh;min-height:360px;overflow:hidden}
     .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
     .hero::after{content:"";position:absolute;inset:0 0 auto 0;height:160px;background:linear-gradient(180deg,rgba(10,12,10,0.45),rgba(10,12,10,0))}
-    .title-block{background:var(--paper);padding:4.5rem 4rem 5rem}
-    .title-in{max-width:1180px;margin:0 auto;display:grid;gap:2.8rem}
+    .title-block{background:var(--paper);padding:3rem 4rem 2rem}
+    .title-in{max-width:1052px;margin:0 auto;display:grid;gap:1.8rem}
     .title-block h1{font-size:clamp(2.6rem,6.2vw,6rem);line-height:0.98}
     .btn{display:inline-block;font-size:0.68rem;font-weight:500;letter-spacing:0.32em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:#fff;padding:1.1rem 2rem;text-align:center}
     .btn:hover{background:var(--accent)}
@@ -50,7 +50,7 @@
     .btn.ghost:hover{background:var(--ink);color:#fff}
 
     /* REJOINDRE */
-    .invite{max-width:480px;margin:4rem auto 0;text-align:left}
+    .invite{max-width:480px;margin:2.4rem auto 0;text-align:left}
     .agenda{list-style:none}
     .agenda li{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1rem;padding:0.85rem 0;font-size:1rem}
     .agenda .d{font-family:'DM Sans',sans-serif;font-size:1.35rem;font-weight:500;letter-spacing:-0.02em;white-space:nowrap;line-height:1.1}
@@ -70,7 +70,7 @@
     .loops-in{max-width:1180px;margin:0 auto}
     .loops-photo{position:relative;min-height:600px;background:#141a17}
     .loops-photo svg{position:absolute;inset:0;width:100%;height:100%}
-    .loops-txt{padding:6rem 4rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 5rem;align-items:start}
+    .loops-txt{padding:3.5rem 4rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 5rem;align-items:start}
     .loops-txt .gpx{grid-column:2;grid-row:1 / span 4;align-self:center}
     .loops-txt p{font-size:1rem;line-height:1.8;color:rgba(244,241,234,0.7);margin-bottom:2.4rem;max-width:40ch}
     .gpx{list-style:none}
@@ -83,7 +83,7 @@
     /* SÉJOURS */
     .sejours{background:#e6ded1}
     .sejours h2{margin-bottom:0}
-    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,3vw,3rem);margin-top:4rem}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,3vw,3rem);margin-top:2.4rem}
     .card-img{display:block;aspect-ratio:1/1;overflow:hidden;background:#c9cdbf}
     .card-img img,.card-img svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.8s ease}
     a.card-img:hover img{transform:scale(1.03)}
@@ -98,16 +98,17 @@
 
     /* AVEC QUI */
     .people{background:var(--paper)}
+    .people .wrap{padding-top:1.5rem}
     .people .intro{margin:0;max-width:52ch}
-    .people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,2.4vw,2rem);margin-top:3.5rem}
+    .people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,2.4vw,2rem);margin-top:2.2rem}
     .person img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:6px}
-    .person h3{font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:-0.02em;font-size:clamp(1.5rem,2.2vw,2rem);margin:1.6rem 0 0.7rem}
+    .person h3{font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:-0.02em;font-size:clamp(1.4rem,2vw,1.8rem);margin:1.1rem 0 0.5rem}
     .person p{font-size:1rem;line-height:1.6;color:var(--ink)}
 
     /* RECAP */
-    .recap{background:#0d0d0c;color:#fff;padding:5rem 4rem}
-    .recap-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.5rem}
-    .recap svg{width:42px;height:42px;display:block;margin-bottom:1.8rem}
+    .recap{background:#0d0d0c;color:#fff;padding:3.5rem 4rem}
+    .recap-in{max-width:1052px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.5rem}
+    .recap svg{width:38px;height:38px;display:block;margin-bottom:1.2rem}
     .recap p{font-size:clamp(1.4rem,2vw,1.9rem);font-weight:500;letter-spacing:-0.02em;line-height:1.12}
 
     footer{padding:3rem 4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:0.8rem;color:var(--muted)}
@@ -118,14 +119,14 @@
     @media(max-width:900px){
       nav{padding:1rem 1.5rem}.nav-logo img{height:42px}
       .nav-links{gap:1.2rem}.nav-link{letter-spacing:0.2em;font-size:0.62rem}
-      .wrap{padding:4.5rem 1.5rem}
+      .wrap{padding:3rem 1.5rem}
       .invite,.loops-in{grid-template-columns:minmax(0,1fr)}
-      .title-block{padding:3rem 1.5rem 3.5rem}
+      .title-block{padding:2.2rem 1.5rem 1.5rem}
       .people-grid{grid-template-columns:minmax(0,1fr)}
-      .recap{padding:4rem 1.5rem}.recap-in{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem 1.5rem}
+      .recap{padding:3rem 1.5rem}.recap-in{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem 1.5rem}
       .invite{gap:3rem}
       .loops-photo{min-height:340px}
-      .loops-txt{padding:4rem 1.5rem;grid-template-columns:minmax(0,1fr)}.loops-txt .gpx{grid-column:1;grid-row:auto}
+      .loops-txt{padding:3rem 1.5rem;grid-template-columns:minmax(0,1fr)}.loops-txt .gpx{grid-column:1;grid-row:auto}
       footer{padding:2rem 1.5rem}
     }
     @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
