@@ -58,6 +58,9 @@
 
     /* REJOINDRE */
     .invite{max-width:480px;margin:2.4rem auto 0;text-align:left}
+    .wa-btn{display:block;width:100%}
+    .invite .or{text-align:center;font-size:0.9rem;color:var(--muted);margin:1.4rem 0 1.2rem;display:flex;align-items:center;gap:1rem}
+    .invite .or::before,.invite .or::after{content:"";flex:1;height:1px;background:rgba(29,27,24,0.18)}
     .agenda{list-style:none}
     .agenda li{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1rem;padding:0.85rem 0;font-size:1rem}
     .agenda .d{font-family:'DM Sans',sans-serif;font-size:1.35rem;font-weight:500;letter-spacing:-0.02em;white-space:nowrap;line-height:1.1}
@@ -193,6 +196,8 @@
       <p class="intro">Rejoins-nous pour une sortie hebdomadaire le week-end&nbsp;: environ 8&nbsp;km une semaine, environ 12&nbsp;km la suivante. Ça se passe toujours rive droite, et le covoit est possible. Emmène ton toutou&nbsp;!</p>
 
       <div class="invite">
+        <a href="https://chat.whatsapp.com/HXMqhv2S25eJW00V8I4boD" class="btn wa-btn" target="_blank" rel="noopener">Rejoindre la commu WhatsApp</a>
+        <p class="or">ou inscris-toi à une sortie par email</p>
 
         <form name="inscription-sortie" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci.html">
           <input type="hidden" name="form-name" value="inscription-sortie">
